@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CableStock Pro — Inventory, Production &amp; Dispatch ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F4F6FA',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F4F6FA;
+      color: #0F172A;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Clean enterprise scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Smooth modal & toast micro-animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .modal-backdrop { animation: fadeIn 0.16s ease-out forwards; }
+    .modal-panel { animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .toast-anim { animation: toastPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Print styling for History / Stock Reports */
+    @media print {
+      aside, header, nav, .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F4F6FA] text-[#0F172A] antialiased">
+
+  <div class="flex min-h-screen">
+    <!-- ==================== DESKTOP FIXED LEFT SIDEBAR (>= 1024px) ==================== -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#0F172A] text-slate-200 border-r border-slate-800 z-30 select-none">
+      <!-- Brand Identity -->
+      <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-800/90 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-900/40 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3.2" />
+            <path stroke-linecap="round" d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[15px] font-extrabold text-white tracking-tight leading-tight">CableStock Pro</div>
+          <div class="text-[11px] font-medium text-slate-400 truncate">Production &amp; Dispatch ERP</div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operations</div>
+        <button onclick="switchTab('dashboard')" data-snav="dashboard" class="snav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="switchTab('inventory')" data-snav="inventory" class="snav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>Live Inventory</span>
+        </button>
+        <button onclick="switchTab('parties')" data-snav="parties" class="snav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Parties &amp; Sales</span>
+        </button>
+        <button onclick="switchTab('wastage')" data-snav="wastage" class="snav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span>Wastage &amp; Scrap</span>
+        </button>
+
+        <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Ledger &amp; System</div>
+        <button onclick="switchTab('history')" data-snav="history" class="snav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Transaction History</span>
+        </button>
+        <button onclick="switchTab('sync')" data-snav="sync" class="snav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Backup &amp; Sync</span>
+          </span>
+          <span id="sidebar-record-count" class="tabular-nums text-[10px] px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-300 font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3.5 border-t border-slate-800/90 bg-slate-900/60 space-y-2">
+        <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-800/70 border border-slate-700/60">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="text-xs font-semibold text-slate-200 truncate">Offline Storage</span>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-400">SAVED</span>
+        </div>
+        <button onclick="switchTab('sync')" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-slate-800/60 flex items-center justify-between text-left transition-colors">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase">Operator / Device</div>
+            <div id="sidebar-member-name" class="text-xs font-bold text-white truncate">Admin - Office</div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE COLUMN ==================== -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-20 lg:pb-8">
+
+      <!-- TOP STICKY HEADER -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 h-16 px-4 sm:px-6 flex items-center justify-between gap-2.5">
+        <!-- Mobile Brand -->
+        <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900 leading-tight truncate">CableStock Pro</div>
+            <div id="mobile-header-subtitle" class="text-[10px] font-semibold text-slate-500 truncate">Dashboard</div>
+          </div>
+        </div>
+
+        <!-- Desktop Global Search -->
+        <div class="hidden lg:flex items-center flex-1 max-w-md relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="global-search" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search brand, copper spec, joint roll, party, voucher..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all" />
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="openStockInModal()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Stock In</span>
+          </button>
+          <button onclick="openSaleModal()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span class="hidden sm:inline">Record Sale</span>
+            <span class="sm:hidden">Sale</span>
+          </button>
+          <button onclick="openWastageModal()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 active:scale-[0.98] text-xs font-bold transition-all">
+            <span>Wastage</span>
+          </button>
+          <button onclick="switchTab('sync')" title="Backup & Sync" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+
+        <!-- DEMO DATA BANNER -->
+        <div id="demo-banner" class="hidden no-print bg-blue-50/95 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Sample Factory Data Loaded (Includes Joint Roll Demo)</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Loaded with M-Tech, Deepflex, Bluecon &amp; a sample <strong>237 + 250 m [JOINT]</strong> roll so you can test every feature. Clear it when ready for real factory entries.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <button onclick="openClearDemoModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-all">Clear Demo Data &amp; Start Fresh</button>
+            <button onclick="dismissDemoBanner()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Operations Overview</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any KPI card, SKU, or voucher for complete details</p>
+            </div>
+            <button onclick="openWastageModal()" class="sm:hidden px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">+ Wastage</button>
+          </div>
+
+          <!-- 5 Clickable KPI Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+            <button onclick="openKpiModal('available')" class="group text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.98]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Available Stock</span>
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-blue-700 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </span>
+              </div>
+              <div id="kpi-avail-bdl" class="tabular-nums text-2xl font-extrabold text-slate-900">0 <span class="text-xs font-semibold text-slate-400">Bdl</span></div>
+              <div id="kpi-avail-m" class="tabular-nums text-xs font-semibold text-slate-500 mt-1">0 m total</div>
+            </button>
+
+            <button onclick="openKpiModal('stockin')" class="group text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all active:scale-[0.98]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total Produced</span>
+                <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                </span>
+              </div>
+              <div id="kpi-in-bdl" class="tabular-nums text-2xl font-extrabold text-emerald-700">0 <span class="text-xs font-semibold text-emerald-500/80">Bdl</span></div>
+              <div id="kpi-in-m" class="tabular-nums text-xs font-semibold text-slate-500 mt-1">0 m produced</div>
+            </button>
+
+            <button onclick="openKpiModal('sale')" class="group text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.98]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Total Sold</span>
+                <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 group-hover:bg-blue-700 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </span>
+              </div>
+              <div id="kpi-sold-bdl" class="tabular-nums text-2xl font-extrabold text-blue-700">0 <span class="text-xs font-semibold text-blue-400">Bdl</span></div>
+              <div id="kpi-sold-m" class="tabular-nums text-xs font-semibold text-slate-500 mt-1">0 m dispatched</div>
+            </button>
+
+            <button onclick="openKpiModal('wastage')" class="group text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-rose-300 hover:shadow-md transition-all active:scale-[0.98]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Wastage / Scrap</span>
+                <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </span>
+              </div>
+              <div id="kpi-waste-pcs" class="tabular-nums text-2xl font-extrabold text-rose-700">0 <span class="text-xs font-semibold text-rose-400">Pcs</span></div>
+              <div id="kpi-waste-m" class="tabular-nums text-xs font-semibold text-slate-500 mt-1">0 m scrap</div>
+            </button>
+
+            <button onclick="openKpiModal('lowstock')" class="col-span-2 md:col-span-1 group text-left bg-white rounded-2xl p-4 border border-amber-200 hover:border-amber-400 hover:shadow-md transition-all active:scale-[0.98]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Low Stock Alerts</span>
+                <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </span>
+              </div>
+              <div id="kpi-low-count" class="tabular-nums text-2xl font-extrabold text-amber-700">0 <span class="text-xs font-semibold text-amber-500">SKUs</span></div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">&le; 10 bundles left</div>
+            </button>
+          </div>
+
+          <!-- Low Stock Attention Strip -->
+          <div id="low-stock-strip" class="hidden bg-amber-50/85 border border-amber-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Low Stock Attention (&le; 10 Bundles)</h2>
+              </div>
+              <button onclick="openKpiModal('lowstock')" class="text-xs font-bold text-amber-800 hover:underline">View All</button>
+            </div>
+            <div id="low-stock-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Dashboard 2-Column Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Live Stock Summary -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900">Live Stock Summary</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Tap any SKU for roll lengths &amp; quick actions</p>
+                </div>
+                <button onclick="switchTab('inventory')" class="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1">
+                  Full Inventory <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <div id="dash-stock-list" class="divide-y divide-slate-100"></div>
+            </div>
+
+            <!-- Recent Vouchers -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900">Recent Vouchers</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Tap any voucher to view, edit, or delete</p>
+                </div>
+                <button onclick="switchTab('history')" class="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1">
+                  All History <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <div id="dash-recent-list" class="divide-y divide-slate-100"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: LIVE INVENTORY ==================== -->
+        <section id="tab-inventory" class="tab-section hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Live Inventory</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Real-time sellable stock including straight &amp; JOINT rolls</p>
+            </div>
+            <button onclick="exportInventoryCSV()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Export Stock CSV
+            </button>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search brand, spec, size, joint..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
+              </div>
+              <select id="inv-brand" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
+              <select id="inv-spec" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
+              <select id="inv-size" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+                <button id="inv-mode-detailed" onclick="setInventoryMode('detailed')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm">Detailed (By Roll Length)</button>
+                <button id="inv-mode-grouped" onclick="setInventoryMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">Grouped (Copper Spec &amp; Brand)</button>
+              </div>
+              <span id="inv-count-label" class="tabular-nums text-xs font-semibold text-slate-500">0 items</span>
+            </div>
+          </div>
+
+          <div id="inventory-output"></div>
+        </section>
+
+        <!-- ==================== TAB 3: PARTIES & SALES ==================== -->
+        <section id="tab-parties" class="tab-section hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Parties &amp; Dispatch Ledger</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any party card to view their complete dispatch history</p>
+            </div>
+            <button onclick="openSaleModal()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm">+ Record Sale</button>
+          </div>
+
+          <div class="relative max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="party-search" type="text" oninput="renderParties()" placeholder="Search party / customer name..." class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-blue-600 shadow-sm" />
+          </div>
+
+          <div id="parties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 4: WASTAGE & SCRAP ==================== -->
+        <section id="tab-wastage" class="tab-section hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Wastage &amp; Scrap Log</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any wastage voucher to view, edit, or delete</p>
+            </div>
+            <button onclick="openWastageModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">+ Log Wastage</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Total Scrap Pieces</div>
+              <div id="waste-sum-pcs" class="tabular-nums text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0 <span class="text-xs font-semibold text-rose-400">Pcs</span></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Total Waste Length</div>
+              <div id="waste-sum-m" class="tabular-nums text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0 <span class="text-xs font-semibold text-rose-400">m</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Recorded Wastage Vouchers</h3>
+              <span class="text-[11px] font-semibold text-slate-400">Tap row to manage</span>
+            </div>
+            <div id="wastage-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: TRANSACTION HISTORY ==================== -->
+        <section id="tab-history" class="tab-section hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Transaction Register</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any voucher row to view full details, edit, or delete</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <button onclick="exportHistoryCSV()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Export CSV
+              </button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Print Report
+              </button>
+            </div>
+          </div>
+
+          <!-- History Filters -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="hist-search" type="text" oninput="renderHistory()" placeholder="Voucher ID, party, note, brand, joint..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
+              </div>
+              <select id="hist-brand" onchange="renderHistory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium"></select>
+              <select id="hist-spec" onchange="renderHistory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium"></select>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button onclick="setHistoryType('all')" data-htype="all" class="htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white">All Entries</button>
+              <button onclick="setHistoryType('stockin')" data-htype="stockin" class="htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">Stock In</button>
+              <button onclick="setHistoryType('sale')" data-htype="sale" class="htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">Sales</button>
+              <button onclick="setHistoryType('wastage')" data-htype="wastage" class="htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">Wastage</button>
+            </div>
+          </div>
+
+          <div id="history-output" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"></div>
+        </section>
+
+        <!-- ==================== TAB 6: BACKUP & SYNC ==================== -->
+        <section id="tab-sync" class="tab-section hidden space-y-5">
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Backup, Sync &amp; Settings</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Offline-first local storage with portable JSON backup &amp; auto-learned shortcuts</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Storage & Device Identity -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">Local Ledger Status</h2>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">● Auto-Saved</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-[11px] font-bold text-slate-500 uppercase">Total Vouchers</div>
+                  <div id="sync-total-records" class="tabular-nums text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+                  <div class="text-[11px] font-bold text-blue-800 uppercase">Active Stock SKUs</div>
+                  <div id="sync-total-skus" class="tabular-nums text-2xl font-extrabold text-blue-700 mt-0.5">0</div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Operator / Device Name (Stamped on every Voucher)</label>
+                <div class="flex gap-2">
+                  <input id="setting-member-name" type="text" placeholder="e.g. Admin - Office, Mobile" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:border-blue-600" />
+                  <button onclick="saveMemberName()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- JSON Backup & Restore -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <h2 class="text-sm font-extrabold text-slate-900">Portable JSON Backup &amp; Restore</h2>
+              <p class="text-xs text-slate-500 leading-relaxed">Export your complete factory ledger (all vouchers + custom shortcuts) as a single `.json` file to move between mobile and desktop anytime.</p>
+              <div class="grid grid-cols-2 gap-3">
+                <button onclick="exportBackupJSON()" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  Export (.json)
+                </button>
+                <label class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  Import (.json)
+                  <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+                </label>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs text-slate-500">Want to wipe everything and start at 0?</span>
+                <button onclick="openClearDemoModal()" class="text-xs font-bold text-rose-600 hover:underline">Reset Ledger</button>
+              </div>
+            </div>
+
+            <!-- Auto-Learned Shortcut Chips -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">Auto-Learned Shortcut Chips</h2>
+                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">Auto-Growing</span>
+              </div>
+              <div id="shortcuts-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE FIXED BOTTOM NAV (< 1024px) ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <button onclick="switchTab('dashboard')" data-mnav="dashboard" class="mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button onclick="switchTab('inventory')" data-mnav="inventory" class="mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      <span>Stock</span>
+    </button>
+    <button onclick="switchTab('parties')" data-mnav="parties" class="mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Parties</span>
+    </button>
+    <button onclick="switchTab('wastage')" data-mnav="wastage" class="mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      <span>Wastage</span>
+    </button>
+    <button onclick="switchTab('history')" data-mnav="history" class="mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <!-- UNIVERSAL MODAL CONTAINER -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="closeModal()" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-[2px]"></div>
+    <div id="modal-panel" class="modal-panel relative bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden z-10"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-root" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE, STORAGE & JOINT METER PARSER
+    // =========================================================================
+    const DATA_KEY = 'cablestock_pro_erp_v4_data';
+    const SETTINGS_KEY = 'cablestock_pro_erp_v4_settings';
+
+    const DEFAULT_SHORTCUTS = {
+      brands: ['M-Tech', 'Deepflex', 'Bluecon'],
+      specs: ['265/112', '280/112', '280/140'],
+      sizes: ['1.5 mm', '2.5 mm', '4 mm', '6 mm', '8 mm', '10 mm'],
+      meters: ['500', '420', '419', '100', '250 + 250'],
+      parties: ['Patel Electricals', 'Shreeji Traders']
+    };
+
+    let appState = {
+      transactions: [],
+      voucherSeq: 1001,
+      shortcuts: JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS)),
+      isDemoData: false,
+      demoBannerDismissed: false
+    };
+
+    let appSettings = {
+      memberName: 'Admin - Office'
+    };
+
+    let ui = {
+      activeTab: 'dashboard',
+      inventoryMode: 'detailed',
+      historyType: 'all'
+    };
+
+    /**
+     * Safely parses normal meter numbers ("500") or joint expressions ("237 + 250", "200+150+100").
+     * Returns { valid, display, meters, isJoint }
+     */
+    function parseMeterExpression(raw) {
+      const str = String(raw ?? '').trim();
+      if (!str) return { valid: false, display: '', meters: 0, isJoint: false };
+      const parts = str.split('+').map(p => p.trim()).filter(p => p.length > 0);
+      if (parts.length === 0) return { valid: false, display: '', meters: 0, isJoint: false };
+
+      let sum = 0;
+      const cleanParts = [];
+      for (const p of parts) {
+        if (!/^\d+(\.\d+)?$/.test(p)) {
+          return { valid: false, display: str, meters: 0, isJoint: parts.length > 1 };
+        }
+        const num = Number(p);
+        if (!Number.isFinite(num) || num <= 0) {
+          return { valid: false, display: str, meters: 0, isJoint: parts.length > 1 };
+        }
+        sum += num;
+        cleanParts.push(String(num));
+      }
+      // Round to avoid floating point noise
+      sum = Math.round(sum * 100) / 100;
+      return {
+        valid: true,
+        display: cleanParts.join(' + '),
+        meters: sum,
+        isJoint: cleanParts.length > 1
+      };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTimestamp(ts) {
+      const d = new Date(ts);
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const day = String(d.getDate()).padStart(2, '0');
+      const mon = months[d.getMonth()];
+      const yr = d.getFullYear();
+      let hr = d.getHours();
+      const min = String(d.getMinutes()).padStart(2, '0');
+      const ampm = hr >= 12 ? 'PM' : 'AM';
+      hr = hr % 12 || 12;
+      return `${day} ${mon} ${yr}, ${String(hr).padStart(2,'0')}:${min} ${ampm}`;
+    }
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('en-IN');
+    }
+
+    function nextVoucherId(type) {
+      const prefix = type === 'stockin' ? 'IN' : type === 'sale' ? 'SL' : 'WS';
+      const id = `${prefix}-${appState.voucherSeq}`;
+      appState.voucherSeq += 1;
+      return id;
+    }
+
+    function renderLengthBadge(meterDisplay, meterValue, isJoint, compact = false) {
+      if (isJoint) {
+        return `
+          <div class="inline-flex flex-col ${compact ? '' : 'items-start'}">
+            <div class="inline-flex items-center gap-1.5 flex-wrap">
+              <span class="tabular-nums font-bold text-slate-900">${esc(meterDisplay)} m</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-extrabold uppercase tracking-wider">JOINT</span>
+            </div>
+            <span class="tabular-nums text-[10px] font-semibold text-indigo-600">= ${fmt(meterValue)} m / Bdl</span>
+          </div>
+        `;
+      }
+      return `<span class="tabular-nums font-semibold text-slate-700">${fmt(meterValue)} m</span>`;
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(appState));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {
+        showToast('Local storage error. Please export backup.', 'error');
+      }
+    }
+
+    function loadAll() {
+      try {
+        const s = localStorage.getItem(SETTINGS_KEY);
+        if (s) appSettings = { ...appSettings, ...JSON.parse(s) };
+        const d = localStorage.getItem(DATA_KEY);
+        if (d) {
+          const parsed = JSON.parse(d);
+          appState = {
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            voucherSeq: parsed.voucherSeq || (1001 + (parsed.transactions?.length || 0)),
+            shortcuts: {
+              brands: parsed.shortcuts?.brands || [...DEFAULT_SHORTCUTS.brands],
+              specs: parsed.shortcuts?.specs || [...DEFAULT_SHORTCUTS.specs],
+              sizes: parsed.shortcuts?.sizes || [...DEFAULT_SHORTCUTS.sizes],
+              meters: (parsed.shortcuts?.meters || [...DEFAULT_SHORTCUTS.meters]).map(String),
+              parties: parsed.shortcuts?.parties || [...DEFAULT_SHORTCUTS.parties]
+            },
+            isDemoData: !!parsed.isDemoData,
+            demoBannerDismissed: !!parsed.demoBannerDismissed
+          };
+        } else {
+          seedDemoData();
+        }
+      } catch (e) {
+        seedDemoData();
+      }
+    }
+
+    function seedDemoData() {
+      const now = Date.now();
+      const d1 = new Date(now - 86400000 * 3).toISOString().split('T')[0];
+      const d2 = new Date(now - 86400000 * 2).toISOString().split('T')[0];
+      const d3 = new Date(now - 86400000 * 1).toISOString().split('T')[0];
+      const today = todayISO();
+
+      appState.voucherSeq = 1001;
+      appState.shortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
+      appState.transactions = [
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 18, totalMeters: 9000, note: 'Batch #MT-01', date: d1, timestamp: now - 250000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '237 + 250', meterLength: 487, isJoint: true, bundles: 4, totalMeters: 1948, note: 'Power cut joint roll', date: d2, timestamp: now - 190000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 12, totalMeters: 6000, note: 'Batch #DF-04', date: d2, timestamp: now - 160000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'Bluecon', spec: '280/112', size: '8 mm', meterDisplay: '419', meterLength: 419, isJoint: false, bundles: 8, totalMeters: 3352, note: 'Morning shift', date: d3, timestamp: now - 120000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('sale'), type: 'sale', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 6, totalMeters: 3000, party: 'Patel Electricals', note: 'Tempo #GJ-01', date: d3, timestamp: now - 60000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('sale'), type: 'sale', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 4, totalMeters: 2000, party: 'Shreeji Traders', note: 'Urgent dispatch', date: today, timestamp: now - 18000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('wastage'), type: 'wastage', brand: 'Bluecon', spec: '280/112', size: '8 mm', pieces: 3, totalMeters: 45, note: 'Extrusion joint cut', date: today, timestamp: now - 6000000, recordedBy: 'Admin - Office' }
+      ];
+      appState.isDemoData = true;
+      appState.demoBannerDismissed = false;
+      saveAll();
+    }
+
+    function autoLearnShortcuts({ brand, spec, size, meterDisplay, party }) {
+      const addUnique = (arr, val) => {
+        if (!val) return;
+        const clean = String(val).trim();
+        if (clean && !arr.some(x => String(x).toLowerCase() === clean.toLowerCase())) {
+          arr.push(clean);
+        }
+      };
+      addUnique(appState.shortcuts.brands, brand);
+      addUnique(appState.shortcuts.specs, spec);
+      addUnique(appState.shortcuts.sizes, size);
+      addUnique(appState.shortcuts.meters, meterDisplay);
+      addUnique(appState.shortcuts.parties, party);
+    }
+
+    // =========================================================================
+    // 2. INVENTORY ENGINE (DISTINGUISHES STRAIGHT vs JOINT ROLLS)
+    // =========================================================================
+    function computeInventory(excludeVoucherId = null) {
+      const detailedMap = {};
+      const skuMap = {};
+      const partyMap = {};
+
+      let totalInBdl = 0, totalInM = 0;
+      let totalSoldBdl = 0, totalSoldM = 0;
+      let totalWastePcs = 0, totalWasteM = 0;
+
+      appState.transactions.forEach(tx => {
+        if (excludeVoucherId && tx.voucherId === excludeVoucherId) return;
+
+        if (tx.type === 'stockin') {
+          totalInBdl += Number(tx.bundles || 0);
+          totalInM += Number(tx.totalMeters || 0);
+        } else if (tx.type === 'sale') {
+          totalSoldBdl += Number(tx.bundles || 0);
+          totalSoldM += Number(tx.totalMeters || 0);
+          const pName = tx.party || 'Walk-in / Cash';
+          if (!partyMap[pName]) partyMap[pName] = { party: pName, bundles: 0, totalMeters: 0, count: 0, lastDate: tx.date, txs: [] };
+          partyMap[pName].bundles += Number(tx.bundles || 0);
+          partyMap[pName].totalMeters += Number(tx.totalMeters || 0);
+          partyMap[pName].count += 1;
+          partyMap[pName].lastDate = tx.date;
+          partyMap[pName].txs.push(tx);
+        } else if (tx.type === 'wastage') {
+          totalWastePcs += Number(tx.pieces || 0);
+          totalWasteM += Number(tx.totalMeters || 0);
+          return;
+        }
+
+        const mDisplay = String(tx.meterDisplay || tx.meterLength || '');
+        const mLen = Number(tx.meterLength || 0);
+        const isJoint = !!tx.isJoint || mDisplay.includes('+');
+        const bQty = Number(tx.bundles || 0);
+        const mQty = Number(tx.totalMeters || (bQty * mLen));
+
+        const dKey = `${tx.brand}|||${tx.spec}|||${tx.size}|||${mDisplay}`;
+        if (!detailedMap[dKey]) {
+          detailedMap[dKey] = {
+            brand: tx.brand, spec: tx.spec, size: tx.size,
+            meterDisplay: mDisplay, meterLength: mLen, isJoint,
+            produced: 0, sold: 0, bundles: 0, totalMeters: 0
+          };
+        }
+        if (tx.type === 'stockin') {
+          detailedMap[dKey].produced += bQty;
+          detailedMap[dKey].bundles += bQty;
+          detailedMap[dKey].totalMeters += mQty;
+        } else {
+          detailedMap[dKey].sold += bQty;
+          detailedMap[dKey].bundles -= bQty;
+          detailedMap[dKey].totalMeters -= mQty;
+        }
+
+        const sKey = `${tx.brand}|||${tx.spec}|||${tx.size}`;
+        if (!skuMap[sKey]) {
+          skuMap[sKey] = { brand: tx.brand, spec: tx.spec, size: tx.size, bundles: 0, totalMeters: 0, lengths: {} };
+        }
+        const sign = tx.type === 'stockin' ? 1 : -1;
+        skuMap[sKey].bundles += sign * bQty;
+        skuMap[sKey].totalMeters += sign * mQty;
+
+        if (!skuMap[sKey].lengths[mDisplay]) {
+          skuMap[sKey].lengths[mDisplay] = { meterDisplay: mDisplay, meterLength: mLen, isJoint, bundles: 0, totalMeters: 0 };
+        }
+        skuMap[sKey].lengths[mDisplay].bundles += sign * bQty;
+        skuMap[sKey].lengths[mDisplay].totalMeters += sign * mQty;
+      });
+
+      const detailedList = Object.values(detailedMap)
+        .filter(x => x.bundles > 0)
+        .sort((a, b) => a.spec.localeCompare(b.spec) || a.brand.localeCompare(b.brand) || a.size.localeCompare(b.size) || b.meterLength - a.meterLength);
+
+      const skuList = Object.values(skuMap)
+        .filter(x => x.bundles > 0)
+        .sort((a, b) => a.brand.localeCompare(b.brand) || a.size.localeCompare(b.size));
+
+      const lowStockList = skuList.filter(x => x.bundles <= 10).sort((a, b) => a.bundles - b.bundles);
+      const partyList = Object.values(partyMap).sort((a, b) => b.totalMeters - a.totalMeters);
+
+      const availBdl = detailedList.reduce((acc, x) => acc + x.bundles, 0);
+      const availM = detailedList.reduce((acc, x) => acc + x.totalMeters, 0);
+
+      return {
+        detailedList,
+        skuList,
+        skuMap,
+        lowStockList,
+        partyList,
+        partyMap,
+        totals: { availBdl, availM, totalInBdl, totalInM, totalSoldBdl, totalSoldM, totalWastePcs, totalWasteM, lowCount: lowStockList.length }
+      };
+    }
+
+    // =========================================================================
+    // 3. RENDER ALL VIEWS
+    // =========================================================================
+    function renderAll() {
+      syncFilterDropdowns();
+      updateSidebarAndBadges();
+      renderDashboard();
+      renderInventory();
+      renderParties();
+      renderWastage();
+      renderHistory();
+      renderSyncTab();
+    }
+
+    function updateSidebarAndBadges() {
+      const countEl = document.getElementById('sidebar-record-count');
+      if (countEl) countEl.textContent = appState.transactions.length;
+      const memberEl = document.getElementById('sidebar-member-name');
+      if (memberEl) memberEl.textContent = appSettings.memberName || 'Admin - Office';
+
+      const banner = document.getElementById('demo-banner');
+      if (appState.isDemoData && !appState.demoBannerDismissed) banner.classList.remove('hidden');
+      else banner.classList.add('hidden');
+    }
+
+    function syncFilterDropdowns() {
+      const fill = (id, vals, def) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const cur = el.value;
+        el.innerHTML = `<option value="">${def}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+        if (vals.includes(cur)) el.value = cur;
+      };
+      const brands = [...new Set([...appState.shortcuts.brands, ...appState.transactions.map(t => t.brand).filter(Boolean)])].sort();
+      const specs = [...new Set([...appState.shortcuts.specs, ...appState.transactions.map(t => t.spec).filter(Boolean)])].sort();
+      const sizes = [...new Set([...appState.shortcuts.sizes, ...appState.transactions.map(t => t.size).filter(Boolean)])].sort();
+
+      fill('inv-brand', brands, 'All Brands');
+      fill('inv-spec', specs, 'All Copper Specs');
+      fill('inv-size', sizes, 'All Cable Sizes');
+      fill('hist-brand', brands, 'All Brands');
+      fill('hist-spec', specs, 'All Copper Specs');
+    }
+
+    function renderDashboard() {
+      const { detailedList, lowStockList, totals } = computeInventory();
+
+      document.getElementById('kpi-avail-bdl').innerHTML = `${fmt(totals.availBdl)} <span class="text-xs font-semibold text-slate-400">Bdl</span>`;
+      document.getElementById('kpi-avail-m').textContent = `${fmt(totals.availM)} m total`;
+      document.getElementById('kpi-in-bdl').innerHTML = `${fmt(totals.totalInBdl)} <span class="text-xs font-semibold text-emerald-500/80">Bdl</span>`;
+      document.getElementById('kpi-in-m').textContent = `${fmt(totals.totalInM)} m produced`;
+      document.getElementById('kpi-sold-bdl').innerHTML = `${fmt(totals.totalSoldBdl)} <span class="text-xs font-semibold text-blue-400">Bdl</span>`;
+      document.getElementById('kpi-sold-m').textContent = `${fmt(totals.totalSoldM)} m dispatched`;
+      document.getElementById('kpi-waste-pcs').innerHTML = `${fmt(totals.totalWastePcs)} <span class="text-xs font-semibold text-rose-400">Pcs</span>`;
+      document.getElementById('kpi-waste-m').textContent = `${fmt(totals.totalWasteM)} m scrap`;
+      document.getElementById('kpi-low-count').innerHTML = `${fmt(totals.lowCount)} <span class="text-xs font-semibold text-amber-500">SKUs</span>`;
+
+      // Low Stock Strip
+      const lowStrip = document.getElementById('low-stock-strip');
+      if (lowStockList.length === 0) {
+        lowStrip.classList.add('hidden');
+      } else {
+        lowStrip.classList.remove('hidden');
+        document.getElementById('low-stock-cards').innerHTML = lowStockList.slice(0, 6).map(it => `
+          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="text-left bg-white hover:bg-amber-50/40 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm transition-all active:scale-[0.98]">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${esc(it.brand)} · ${esc(it.size)}</div>
+              <div class="text-[11px] font-medium text-slate-500">Spec: ${esc(it.spec)} · <span class="tabular-nums">${fmt(it.totalMeters)} m</span></div>
+            </div>
+            <span class="tabular-nums px-2 py-1 rounded-lg text-xs font-extrabold shrink-0 ${it.bundles <= 5 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${it.bundles} Bdl</span>
+          </button>
+        `).join('');
+      }
+
+      // Live Stock Summary
+      const dashStock = document.getElementById('dash-stock-list');
+      if (detailedList.length === 0) {
+        dashStock.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">No active inventory. Click <strong>+ Stock In</strong> to begin.</div>`;
+      } else {
+        dashStock.innerHTML = detailedList.slice(0, 7).map(it => `
+          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors group">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900">${esc(it.brand)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${esc(it.size)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(it.spec)}</span>
+                ${it.isJoint ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">JOINT</span>` : ''}
+              </div>
+              <div class="tabular-nums text-xs text-slate-500 mt-0.5">
+                ${it.isJoint ? `${esc(it.meterDisplay)} m (= ${fmt(it.meterLength)} m)` : `${fmt(it.meterLength)} m / Bdl`} · Total ${fmt(it.totalMeters)} m
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="tabular-nums text-sm font-extrabold ${it.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(it.bundles)} Bdl</span>
+              <svg class="w-4 h-4 text-slate-300 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      // Recent Vouchers
+      const dashRecent = document.getElementById('dash-recent-list');
+      const sorted = [...appState.transactions].sort((a, b) => b.timestamp - a.timestamp);
+      if (sorted.length === 0) {
+        dashRecent.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">No vouchers recorded yet.</div>`;
+      } else {
+        dashRecent.innerHTML = sorted.slice(0, 7).map(tx => renderVoucherRow(tx)).join('');
+      }
+    }
+
+    function renderVoucherRow(tx) {
+      const isIn = tx.type === 'stockin', isSale = tx.type === 'sale';
+      const badge = isIn ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : isSale ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-rose-50 text-rose-700 border-rose-200';
+      const qtyText = tx.type === 'wastage' ? `${fmt(tx.pieces)} Pcs · ${fmt(tx.totalMeters)} m` : `${isIn ? '+' : '-'}${fmt(tx.bundles)} Bdl (${fmt(tx.totalMeters)} m)`;
+      const qtyColor = isIn ? 'text-emerald-700' : isSale ? 'text-blue-700' : 'text-rose-700';
+      const detailSub = isSale && tx.party ? `Party: ${esc(tx.party)}` : (tx.note ? esc(tx.note) : `Spec: ${esc(tx.spec)}`);
+
+      return `
+        <button onclick="openVoucherDetailModal('${esc(tx.voucherId)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors group">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="tabular-nums px-1.5 py-0.5 rounded border text-[10px] font-extrabold ${badge}">${esc(tx.voucherId)}</span>
+              <span class="text-sm font-bold text-slate-900 truncate">${esc(tx.brand)} · ${esc(tx.size)}</span>
+              ${tx.isJoint ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">JOINT</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">${detailSub} · <span class="text-slate-400">${esc(tx.date)}</span></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="tabular-nums text-xs sm:text-sm font-extrabold ${qtyColor}">${qtyText}</span>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+      `;
+    }
+
+    function setInventoryMode(mode) {
+      ui.inventoryMode = mode;
+      const dBtn = document.getElementById('inv-mode-detailed');
+      const gBtn = document.getElementById('inv-mode-grouped');
+      dBtn.className = mode === 'detailed' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+      gBtn.className = mode === 'grouped' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const { detailedList, skuList } = computeInventory();
+      const q = (document.getElementById('inv-search').value || '').toLowerCase().trim();
+      const fBrand = document.getElementById('inv-brand').value;
+      const fSpec = document.getElementById('inv-spec').value;
+      const fSize = document.getElementById('inv-size').value;
+
+      const filterItem = x => {
+        if (fBrand && x.brand !== fBrand) return false;
+        if (fSpec && x.spec !== fSpec) return false;
+        if (fSize && x.size !== fSize) return false;
+        if (q && !`${x.brand} ${x.spec} ${x.size} ${x.meterDisplay || ''} ${x.meterLength || ''} ${x.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      };
+
+      const out = document.getElementById('inventory-output');
+
+      if (ui.inventoryMode === 'detailed') {
+        const rows = detailedList.filter(filterItem);
+        document.getElementById('inv-count-label').textContent = `${rows.length} stock line${rows.length === 1 ? '' : 's'}`;
+        if (rows.length === 0) {
+          out.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-sm text-slate-400">No matching stock found.</div>`;
+          return;
+        }
+        out.innerHTML = `
+          <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="px-5 py-3">Copper Spec</th>
+                  <th class="px-4 py-3">Brand</th>
+                  <th class="px-4 py-3">Size</th>
+                  <th class="px-4 py-3">Roll Length</th>
+                  <th class="px-4 py-3 text-right">Produced</th>
+                  <th class="px-4 py-3 text-right">Sold</th>
+                  <th class="px-5 py-3 text-right">Available</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${rows.map(r => `
+                  <tr onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}')" class="hover:bg-blue-50/40 cursor-pointer transition-colors">
+                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold">${esc(r.spec)}</span></td>
+                    <td class="px-4 py-3.5 font-bold text-slate-900">${esc(r.brand)}</td>
+                    <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-bold">${esc(r.size)}</span></td>
+                    <td class="px-4 py-3.5">${renderLengthBadge(r.meterDisplay, r.meterLength, r.isJoint)}</td>
+                    <td class="px-4 py-3.5 text-right tabular-nums font-semibold text-slate-600">${fmt(r.produced)} Bdl</td>
+                    <td class="px-4 py-3.5 text-right tabular-nums font-semibold text-blue-700">${fmt(r.sold)} Bdl</td>
+                    <td class="px-5 py-3.5 text-right tabular-nums">
+                      <div class="font-extrabold ${r.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(r.bundles)} Bdl</div>
+                      <div class="text-xs font-semibold text-slate-500">${fmt(r.totalMeters)} m</div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="md:hidden space-y-2.5">
+            ${rows.map(r => `
+              <button onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}')" class="w-full text-left bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3 active:scale-[0.99]">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-sm font-bold text-slate-900">${esc(r.brand)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">${esc(r.size)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(r.spec)}</span>
+                  </div>
+                  <div class="mt-1.5">${renderLengthBadge(r.meterDisplay, r.meterLength, r.isJoint, true)}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="tabular-nums text-base font-extrabold ${r.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(r.bundles)} Bdl</div>
+                  <div class="tabular-nums text-xs text-slate-500">${fmt(r.totalMeters)} m</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const items = skuList.filter(filterItem);
+        document.getElementById('inv-count-label').textContent = `${items.length} SKU${items.length === 1 ? '' : 's'}`;
+        if (items.length === 0) {
+          out.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-sm text-slate-400">No matching stock found.</div>`;
+          return;
+        }
+        const groups = {};
+        items.forEach(it => {
+          const gk = `Spec ${it.spec} — ${it.brand}`;
+          if (!groups[gk]) groups[gk] = [];
+          groups[gk].push(it);
+        });
+        out.innerHTML = `<div class="space-y-3">` + Object.keys(groups).sort().map(gk => {
+          const arr = groups[gk];
+          const gBdl = arr.reduce((a, b) => a + b.bundles, 0);
+          const gM = arr.reduce((a, b) => a + b.totalMeters, 0);
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">${esc(gk)}</span>
+                <span class="tabular-nums text-xs font-bold text-slate-600">${fmt(gBdl)} Bdl · ${fmt(gM)} m</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${arr.map(it => {
+                  const chips = Object.values(it.lengths).filter(l => l.bundles > 0).map(l =>
+                    l.isJoint
+                      ? `<span class="tabular-nums px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">${esc(l.meterDisplay)}m [JOINT] × ${l.bundles}</span>`
+                      : `<span class="tabular-nums px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${fmt(l.meterLength)}m × ${l.bundles}</span>`
+                  ).join(' ');
+                  return `
+                    <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3">
+                      <div>
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">${esc(it.size)}</span>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">${chips}</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="tabular-nums text-sm font-extrabold ${it.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(it.bundles)} Bdl</div>
+                        <div class="tabular-nums text-xs text-slate-500">${fmt(it.totalMeters)} m</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+    }
+
+    function renderParties() {
+      const { partyList } = computeInventory();
+      const q = (document.getElementById('party-search').value || '').toLowerCase().trim();
+      const filtered = partyList.filter(p => !q || p.party.toLowerCase().includes(q));
+      const grid = document.getElementById('parties-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200 text-sm text-slate-400">No party dispatches recorded yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <button onclick="openPartyDetailModal('${esc(p.party)}')" class="text-left bg-white hover:border-blue-300 hover:shadow-md rounded-2xl p-5 border border-slate-200 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${esc(p.party.substring(0, 2).toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900 truncate">${esc(p.party)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${p.count} dispatch${p.count === 1 ? '' : 'es'} · Last: ${esc(p.lastDate)}</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Total Bundles</div>
+              <div class="tabular-nums text-base font-extrabold text-blue-700">${fmt(p.bundles)} Bdl</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Total Dispatched</div>
+              <div class="tabular-nums text-base font-extrabold text-slate-900">${fmt(p.totalMeters)} m</div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderWastage() {
+      const list = appState.transactions.filter(t => t.type === 'wastage').sort((a, b) => b.timestamp - a.timestamp);
+      const pcs = list.reduce((a, b) => a + Number(b.pieces || 0), 0);
+      const m = list.reduce((a, b) => a + Number(b.totalMeters || 0), 0);
+      document.getElementById('waste-sum-pcs').innerHTML = `${fmt(pcs)} <span class="text-xs font-semibold text-rose-400">Pcs</span>`;
+      document.getElementById('waste-sum-m').innerHTML = `${fmt(m)} <span class="text-xs font-semibold text-rose-400">m</span>`;
+
+      const el = document.getElementById('wastage-list');
+      el.innerHTML = list.length === 0
+        ? `<div class="p-8 text-center text-sm text-slate-400">No wastage recorded yet.</div>`
+        : list.map(tx => renderVoucherRow(tx)).join('');
+    }
+
+    function setHistoryType(type) {
+      ui.historyType = type;
+      document.querySelectorAll('.htype-btn').forEach(btn => {
+        btn.className = btn.dataset.htype === type
+          ? 'htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white'
+          : 'htype-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const q = (document.getElementById('hist-search').value || '').toLowerCase().trim();
+      const fBrand = document.getElementById('hist-brand').value;
+      const fSpec = document.getElementById('hist-spec').value;
+
+      const rows = appState.transactions.filter(tx => {
+        if (ui.historyType !== 'all' && tx.type !== ui.historyType) return false;
+        if (fBrand && tx.brand !== fBrand) return false;
+        if (fSpec && tx.spec !== fSpec) return false;
+        if (q && !`${tx.voucherId} ${tx.brand} ${tx.spec} ${tx.size} ${tx.meterDisplay || ''} ${tx.party || ''} ${tx.note || ''} ${tx.date} ${tx.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => b.timestamp - a.timestamp);
+
+      const out = document.getElementById('history-output');
+      if (rows.length === 0) {
+        out.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">No vouchers match your filters.</div>`;
+        return;
+      }
+
+      out.innerHTML = `
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-5 py-3">Voucher</th>
+                <th class="px-4 py-3">Date &amp; Time</th>
+                <th class="px-4 py-3">Item Details</th>
+                <th class="px-4 py-3">Roll Length</th>
+                <th class="px-4 py-3">Party / Note</th>
+                <th class="px-4 py-3 text-right">Quantity</th>
+                <th class="px-5 py-3 text-right">Total Meters</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              ${rows.map(tx => {
+                const isIn = tx.type === 'stockin', isSale = tx.type === 'sale';
+                const badge = isIn ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : isSale ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-rose-50 text-rose-700 border-rose-200';
+                return `
+                  <tr onclick="openVoucherDetailModal('${esc(tx.voucherId)}')" class="hover:bg-blue-50/40 cursor-pointer transition-colors">
+                    <td class="px-5 py-3.5"><span class="tabular-nums px-2 py-0.5 rounded border text-xs font-extrabold ${badge}">${esc(tx.voucherId)}</span></td>
+                    <td class="px-4 py-3.5 text-xs text-slate-600 font-medium whitespace-nowrap">${formatTimestamp(tx.timestamp)}</td>
+                    <td class="px-4 py-3.5"><div class="font-bold text-slate-900">${esc(tx.brand)} · ${esc(tx.size)}</div><div class="text-xs text-slate-500">Spec: ${esc(tx.spec)}</div></td>
+                    <td class="px-4 py-3.5">${tx.type === 'wastage' ? '<span class="text-xs text-slate-400">Scrap</span>' : renderLengthBadge(tx.meterDisplay || tx.meterLength, tx.meterLength, tx.isJoint)}</td>
+                    <td class="px-4 py-3.5 text-xs text-slate-600">${tx.party ? `<strong class="text-slate-800">${esc(tx.party)}</strong>` : esc(tx.note || '—')}</td>
+                    <td class="px-4 py-3.5 text-right tabular-nums font-bold ${isIn ? 'text-emerald-700' : isSale ? 'text-blue-700' : 'text-rose-700'}">${tx.type === 'wastage' ? fmt(tx.pieces) + ' Pcs' : `${isIn ? '+' : '-'}${fmt(tx.bundles)} Bdl`}</td>
+                    <td class="px-5 py-3.5 text-right tabular-nums font-extrabold text-slate-900">${fmt(tx.totalMeters)} m</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="md:hidden divide-y divide-slate-100">
+          ${rows.map(tx => renderVoucherRow(tx)).join('')}
+        </div>
+      `;
+    }
+
+    function renderSyncTab() {
+      const { skuList } = computeInventory();
+      document.getElementById('sync-total-records').textContent = fmt(appState.transactions.length);
+      document.getElementById('sync-total-skus').textContent = fmt(skuList.length);
+      document.getElementById('setting-member-name').value = appSettings.memberName || '';
+
+      const s = appState.shortcuts;
+      const renderChipGroup = (label, arr) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-500 uppercase text-[10px] mb-1.5">${label} (${arr.length})</div>
+          <div class="flex flex-wrap gap-1.5">${arr.map(v => `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 font-semibold">${esc(v)}</span>`).join('')}</div>
+        </div>
+      `;
+      document.getElementById('shortcuts-summary').innerHTML =
+        renderChipGroup('Brands', s.brands) +
+        renderChipGroup('Copper Specs', s.specs) +
+        renderChipGroup('Cable Sizes', s.sizes) +
+        renderChipGroup('Roll Lengths / Joints', s.meters) +
+        renderChipGroup('Parties', s.parties);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & GLOBAL SEARCH
+    // =========================================================================
+    const TAB_TITLES = {
+      dashboard: 'Dashboard',
+      inventory: 'Live Inventory',
+      parties: 'Parties & Sales',
+      wastage: 'Wastage & Scrap',
+      history: 'Transaction History',
+      sync: 'Backup & Sync'
+    };
+
+    function switchTab(tab) {
+      ui.activeTab = tab;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.snav-btn').forEach(btn => {
+        btn.className = btn.dataset.snav === tab
+          ? 'snav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm'
+          : 'snav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800/80 hover:text-white';
+        if (btn.children.length === 2 && btn.children[0].tagName === 'SVG') {
+          btn.classList.remove('justify-between');
+          btn.classList.add('gap-3');
+        }
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        btn.className = btn.dataset.mnav === tab
+          ? 'mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold text-blue-700 bg-blue-50'
+          : 'mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold text-slate-400';
+      });
+
+      const sub = document.getElementById('mobile-header-subtitle');
+      if (sub) sub.textContent = TAB_TITLES[tab] || 'Dashboard';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(val) {
+      const q = val.trim();
+      if (!q) return;
+      document.getElementById('inv-search').value = q;
+      document.getElementById('hist-search').value = q;
+      if (ui.activeTab === 'dashboard') switchTab('inventory');
+      renderInventory();
+      renderHistory();
+    }
+
+    // =========================================================================
+    // 5. MODAL, TOAST & SHORTCUT CHIP HELPERS
+    // =========================================================================
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      document.getElementById('modal-panel').innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    function showToast(msg, type = 'success') {
+      const cls = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-900 text-white' : 'bg-emerald-600 text-white';
+      const el = document.createElement('div');
+      el.className = `toast-anim px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold ${cls}`;
+      el.textContent = msg;
+      const root = document.getElementById('toast-root');
+      root.innerHTML = '';
+      root.appendChild(el);
+      setTimeout(() => { if (root.contains(el)) el.remove(); }, 2800);
+    }
+
+    function renderChipBar(inputId, items, suffix = '', onAfterClick = '') {
+      return `
+        <div class="flex flex-wrap gap-1.5 mt-2" data-chip-for="${inputId}">
+          ${items.map(val => `
+            <button type="button" data-chip-val="${esc(val)}" onclick="selectShortcutChip('${inputId}', '${esc(val)}'); ${onAfterClick}"
+              class="chip-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-semibold transition-all active:scale-95">
+              ${esc(val)}${suffix}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectShortcutChip(inputId, val) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      input.value = val;
+      highlightActiveChip(inputId);
+    }
+
+    function highlightActiveChip(inputId) {
+      const input = document.getElementById(inputId);
+      const bar = document.querySelector(`[data-chip-for="${inputId}"]`);
+      if (!input || !bar) return;
+      const cur = input.value.trim().toLowerCase();
+      bar.querySelectorAll('.chip-btn').forEach(btn => {
+        const match = btn.dataset.chipVal.toLowerCase() === cur && cur !== '';
+        btn.className = match
+          ? 'chip-btn px-2.5 py-1 rounded-lg border border-blue-600 bg-blue-600 text-white text-xs font-bold shadow-sm transition-all'
+          : 'chip-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-semibold transition-all active:scale-95';
+      });
+    }
+
+    function insertJointPlus(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const cur = input.value.trim();
+      input.value = cur ? `${cur} + ` : '';
+      input.focus();
+      calcStockIn();
+    }
+
+    // =========================================================================
+    // 6. CLICKABLE DETAIL POP-UP MODALS
+    // =========================================================================
+
+    // A. KPI Breakdown Modal
+    function openKpiModal(metric) {
+      const { skuList, lowStockList, totals } = computeInventory();
+      let title = '', sub = '', body = '';
+
+      if (metric === 'available' || metric === 'lowstock') {
+        const list = metric === 'lowstock' ? lowStockList : skuList;
+        title = metric === 'lowstock' ? 'Low Stock Attention (≤ 10 Bdl)' : 'Available Stock Breakdown';
+        sub = metric === 'lowstock' ? `${list.length} SKUs need restocking` : `${fmt(totals.availBdl)} Bundles · ${fmt(totals.availM)} Meters`;
+        body = list.length === 0
+          ? `<p class="text-sm text-slate-400 text-center py-6">No items in this category.</p>`
+          : list.map(it => `
+            <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 flex items-center justify-between gap-2 transition-colors">
+              <div>
+                <div class="text-sm font-bold text-slate-900">${esc(it.brand)} · ${esc(it.size)}</div>
+                <div class="text-xs text-slate-500">Spec: ${esc(it.spec)}</div>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="text-sm font-extrabold ${it.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(it.bundles)} Bdl</div>
+                <div class="text-xs text-slate-500">${fmt(it.totalMeters)} m</div>
+              </div>
+            </button>
+          `).join('');
+      } else {
+        const txs = appState.transactions.filter(t => t.type === metric);
+        const map = {};
+        txs.forEach(t => {
+          const k = `${t.brand} · ${t.size} (${t.spec})`;
+          if (!map[k]) map[k] = { label: k, bundles: 0, pieces: 0, meters: 0 };
+          map[k].bundles += Number(t.bundles || 0);
+          map[k].pieces += Number(t.pieces || 0);
+          map[k].meters += Number(t.totalMeters || 0);
+        });
+        const list = Object.values(map).sort((a, b) => b.meters - a.meters);
+        if (metric === 'stockin') { title = 'Total Produced Breakdown'; sub = `${fmt(totals.totalInBdl)} Bdl · ${fmt(totals.totalInM)} m`; }
+        else if (metric === 'sale') { title = 'Total Dispatched / Sold Breakdown'; sub = `${fmt(totals.totalSoldBdl)} Bdl · ${fmt(totals.totalSoldM)} m`; }
+        else { title = 'Wastage & Scrap Breakdown'; sub = `${fmt(totals.totalWastePcs)} Pcs · ${fmt(totals.totalWasteM)} m`; }
+
+        body = list.length === 0
+          ? `<p class="text-sm text-slate-400 text-center py-6">No records found.</p>`
+          : list.map(r => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-900">${esc(r.label)}</div>
+              <div class="text-right tabular-nums shrink-0">
+                <div class="text-sm font-extrabold text-slate-900">${metric === 'wastage' ? fmt(r.pieces) + ' Pcs' : fmt(r.bundles) + ' Bdl'}</div>
+                <div class="text-xs text-slate-500">${fmt(r.meters)} m</div>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      openModal(`
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">${title}</h3>
+            <p class="tabular-nums text-xs font-semibold text-slate-500 mt-0.5">${sub}</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-700 font-bold">✕</button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-2.5">${body}</div>
+        <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+        </div>
+      `);
+    }
+
+    // B. Detailed SKU Stock Pop-up
+    function openItemDetailModal(brand, spec, size) {
+      const { skuMap } = computeInventory();
+      const item = skuMap[`${brand}|||${spec}|||${size}`] || { brand, spec, size, bundles: 0, totalMeters: 0, lengths: {} };
+      const lengths = Object.values(item.lengths).filter(l => l.bundles > 0).sort((a, b) => b.meterLength - a.meterLength);
+      const statusBadge = item.bundles <= 0
+        ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-200 text-[11px] font-bold">OUT OF STOCK</span>`
+        : item.bundles <= 10
+        ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 text-[11px] font-bold">LOW STOCK</span>`
+        : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">IN STOCK</span>`;
+
+      const skuHistory = appState.transactions
+        .filter(t => t.brand === brand && t.spec === spec && t.size === size)
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 6);
+
+      openModal(`
+        <div class="px-5 py-4 bg-[#0F172A] text-white flex items-start justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              ${statusBadge}
+              <span class="text-xs text-slate-300 font-semibold">Copper Spec: ${esc(spec)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold mt-1">${esc(brand)} — ${esc(size)}</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">✕</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Available Bundles</div>
+              <div class="tabular-nums text-2xl font-extrabold ${item.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'} mt-0.5">${fmt(item.bundles)} <span class="text-xs font-semibold">Bdl</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Total Meters</div>
+              <div class="tabular-nums text-2xl font-extrabold text-slate-900 mt-0.5">${fmt(item.totalMeters)} <span class="text-xs font-semibold text-slate-500">m</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Available Roll Lengths (Straight &amp; Joint)</h4>
+            ${lengths.length === 0 ? `<p class="text-xs text-slate-400">No active bundles.</p>` : `
+              <div class="space-y-2">
+                ${lengths.map(l => `
+                  <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between shadow-sm">
+                    <div>${renderLengthBadge(l.meterDisplay, l.meterLength, l.isJoint)}</div>
+                    <div class="tabular-nums text-right">
+                      <span class="text-sm font-extrabold text-emerald-700">${fmt(l.bundles)} Bdl</span>
+                      <span class="text-xs text-slate-500 ml-1.5">(${fmt(l.totalMeters)} m)</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <div>
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Recent SKU Vouchers</h4>
+            <div class="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+              ${skuHistory.map(tx => `
+                <button onclick="openVoucherDetailModal('${esc(tx.voucherId)}')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-extrabold ${tx.type === 'stockin' ? 'text-emerald-700' : tx.type === 'sale' ? 'text-blue-700' : 'text-rose-700'}">${esc(tx.voucherId)}</span>
+                    <span class="text-slate-500 ml-1.5">${esc(tx.date)}</span>
+                    ${tx.party ? `<span class="text-slate-700 font-semibold ml-1">· ${esc(tx.party)}</span>` : ''}
+                  </div>
+                  <span class="tabular-nums font-bold text-slate-800">${tx.type === 'wastage' ? `${tx.pieces} Pcs` : `${tx.bundles} Bdl × ${tx.isJoint ? tx.meterDisplay : tx.meterLength}m`}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-slate-50 grid grid-cols-3 gap-2">
+          <button onclick="openStockInModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Add Stock</button>
+          <button onclick="openSaleModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm ${item.bundles <= 0 ? 'opacity-40 pointer-events-none' : ''}">Record Sale</button>
+          <button onclick="openWastageModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">Log Wastage</button>
+        </div>
+      `);
+    }
+
+    // C. Party Dispatch Summary Modal
+    function openPartyDetailModal(partyName) {
+      const { partyMap } = computeInventory();
+      const p = partyMap[partyName];
+      if (!p) return;
+      const txs = [...p.txs].sort((a, b) => b.timestamp - a.timestamp);
+
+      openModal(`
+        <div class="px-5 py-4 bg-blue-700 text-white flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-blue-200">Party Dispatch Summary</div>
+            <h3 class="text-lg font-extrabold mt-0.5">${esc(p.party)}</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Total Bundles</div>
+              <div class="tabular-nums text-2xl font-extrabold text-blue-700">${fmt(p.bundles)} Bdl</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Total Dispatched</div>
+              <div class="tabular-nums text-2xl font-extrabold text-slate-900">${fmt(p.totalMeters)} m</div>
+            </div>
+          </div>
+          <div class="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+            ${txs.map(tx => renderVoucherRow(tx)).join('')}
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+        </div>
+      `);
+    }
+
+    // D. Voucher Detail Modal (Clean Edit & Delete in Footer)
+    function openVoucherDetailModal(voucherId) {
+      const tx = appState.transactions.find(t => t.voucherId === voucherId);
+      if (!tx) return;
+      const isIn = tx.type === 'stockin', isSale = tx.type === 'sale';
+      const headBg = isIn ? 'bg-emerald-700' : isSale ? 'bg-blue-700' : 'bg-rose-700';
+      const title = isIn ? 'Production Stock-In Voucher' : isSale ? 'Sales Dispatch Voucher' : 'Wastage / Scrap Voucher';
+
+      openModal(`
+        <div class="px-5 py-4 ${headBg} text-white flex items-start justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="tabular-nums px-2 py-0.5 rounded bg-white/20 text-xs font-extrabold">${esc(tx.voucherId)}</span>
+              <span class="text-xs opacity-90">${formatTimestamp(tx.timestamp)}</span>
+            </div>
+            <h3 class="text-base font-extrabold mt-1">${title}</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-3.5">
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Brand</div>
+              <div class="font-bold text-slate-900 mt-0.5">${esc(tx.brand)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Cable Size</div>
+              <div class="font-bold text-slate-900 mt-0.5">${esc(tx.size)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Copper Spec</div>
+              <div class="font-bold text-indigo-700 mt-0.5">${esc(tx.spec)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">${tx.type === 'wastage' ? 'Scrap Pieces' : 'Roll Length / Bdl'}</div>
+              <div class="mt-0.5">${tx.type === 'wastage' ? `<span class="tabular-nums font-bold text-slate-900">${fmt(tx.pieces)} Pcs</span>` : renderLengthBadge(tx.meterDisplay || tx.meterLength, tx.meterLength, tx.isJoint)}</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">${tx.type === 'wastage' ? 'Total Waste' : `${fmt(tx.bundles)} Bundles × ${fmt(tx.meterLength)} m`}</div>
+              <div class="text-xs font-semibold text-slate-300">Total Meters</div>
+            </div>
+            <span class="tabular-nums text-lg font-extrabold">${fmt(tx.totalMeters)} m</span>
+          </div>
+
+          ${tx.party ? `
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="text-[10px] font-bold uppercase text-blue-700">Party / Customer</div>
+              <div class="text-sm font-bold text-blue-950 mt-0.5">${esc(tx.party)}</div>
+            </div>
+          ` : ''}
+
+          ${tx.note ? `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Batch / Note</div>
+              <div class="text-sm font-medium text-slate-800 mt-0.5">${esc(tx.note)}</div>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <span>Operator: <strong class="text-slate-700">${esc(tx.recordedBy || 'Admin')}</strong></span>
+            <span>Entry Date: <strong class="text-slate-700">${esc(tx.date)}</strong></span>
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <button onclick="openDeleteConfirmModal('${esc(tx.voucherId)}')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all">Delete Entry</button>
+          <div class="flex items-center gap-2">
+            <button onclick="editVoucher('${esc(tx.voucherId)}')" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition-all">Edit Entry</button>
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function editVoucher(voucherId) {
+      const tx = appState.transactions.find(t => t.voucherId === voucherId);
+      if (!tx) return;
+      if (tx.type === 'stockin') openStockInModal({}, tx);
+      else if (tx.type === 'sale') openSaleModal({}, tx);
+      else openWastageModal({}, tx);
+    }
+
+    function openDeleteConfirmModal(voucherId) {
+      const tx = appState.transactions.find(t => t.voucherId === voucherId);
+      if (!tx) return;
+      openModal(`
+        <div class="p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Delete Voucher ${esc(tx.voucherId)}?</h3>
+            <p class="text-xs text-slate-500 mt-1">This will permanently remove <strong>${esc(tx.brand)} ${esc(tx.size)}</strong> and recalculate all live stock balances.</p>
+          </div>
+          <div class="flex justify-center gap-2.5 pt-2">
+            <button onclick="openVoucherDetailModal('${esc(tx.voucherId)}')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            <button onclick="confirmDeleteVoucher('${esc(tx.voucherId)}')" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Yes, Delete</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmDeleteVoucher(voucherId) {
+      appState.transactions = appState.transactions.filter(t => t.voucherId !== voucherId);
+      saveAll();
+      closeModal();
+      renderAll();
+      showToast(`Voucher ${voucherId} deleted & stock recalculated`, 'info');
+    }
+
+    // =========================================================================
+    // 7. FORMS (CREATE & EDIT) WITH JOINT ROLL SUPPORT
+    // =========================================================================
+
+    // A. Add / Edit Production Stock Modal
+    function openStockInModal(prefill = {}, editTx = null) {
+      const isEdit = !!editTx;
+      const brandVal = isEdit ? editTx.brand : (prefill.brand || '');
+      const specVal = isEdit ? editTx.spec : (prefill.spec || '');
+      const sizeVal = isEdit ? editTx.size : (prefill.size || '');
+      const meterVal = isEdit ? (editTx.meterDisplay || String(editTx.meterLength)) : '500';
+      const bdlVal = isEdit ? editTx.bundles : '';
+      const noteVal = isEdit ? (editTx.note || '') : '';
+      const dateVal = isEdit ? editTx.date : todayISO();
+
+      openModal(`
+        <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">${isEdit ? `Edit Stock-In (${esc(editTx.voucherId)})` : 'Add Production Stock'}</h3>
+            <p class="text-xs text-emerald-100">Supports straight rolls (500) &amp; joint rolls (237 + 250)</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
+        </div>
+
+        <form onsubmit="submitStockIn(event, '${isEdit ? esc(editTx.voucherId) : ''}')" class="p-5 overflow-y-auto space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Brand Name *</label>
+            <input id="si-brand" type="text" required oninput="highlightActiveChip('si-brand')" value="${esc(brandVal)}" placeholder="Type or tap brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderChipBar('si-brand', appState.shortcuts.brands)}
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Copper Spec (Wire Construction) *</label>
+            <input id="si-spec" type="text" required oninput="highlightActiveChip('si-spec')" value="${esc(specVal)}" placeholder="e.g. 265/112, 280/140" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderChipBar('si-spec', appState.shortcuts.specs)}
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cable Size *</label>
+            <input id="si-size" type="text" required oninput="highlightActiveChip('si-size')" value="${esc(sizeVal)}" placeholder="e.g. 8 mm, 10 mm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderChipBar('si-size', appState.shortcuts.sizes)}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">Meter Length / Bdl *</label>
+                <button type="button" onclick="insertJointPlus('si-meter')" class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-extrabold transition-colors">+ Add Joint</button>
+              </div>
+              <input id="si-meter" type="text" inputmode="text" required oninput="highlightActiveChip('si-meter'); calcStockIn();" value="${esc(meterVal)}" placeholder="e.g. 500 or 237 + 250" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Bundles Count *</label>
+              <input id="si-bundles" type="number" min="1" required oninput="calcStockIn()" value="${esc(bdlVal)}" placeholder="e.g. 10" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            </div>
+          </div>
+          <div class="-mt-2">${renderChipBar('si-meter', appState.shortcuts.meters, ' m', 'calcStockIn()')}</div>
+
+          <div id="si-preview-box" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs font-bold text-emerald-900">
+            <span>Live Calculation:</span>
+            <span id="si-preview" class="tabular-nums text-sm font-extrabold">0 Bdl × 500 m = 0 m</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Batch / Note</label>
+              <input id="si-note" type="text" value="${esc(noteVal)}" placeholder="Optional note..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
+              <input id="si-date" type="date" required value="${esc(dateVal)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">${isEdit ? 'Update Stock-In' : 'Save Stock-In Voucher'}</button>
+          </div>
+        </form>
+      `);
+      highlightActiveChip('si-brand');
+      highlightActiveChip('si-spec');
+      highlightActiveChip('si-size');
+      highlightActiveChip('si-meter');
+      calcStockIn();
+    }
+
+    function calcStockIn() {
+      const rawMeter = document.getElementById('si-meter')?.value || '';
+      const parsed = parseMeterExpression(rawMeter);
+      const b = Number(document.getElementById('si-bundles')?.value || 0);
+      const el = document.getElementById('si-preview');
+      const box = document.getElementById('si-preview-box');
+      if (!el || !box) return;
+
+      if (!parsed.valid) {
+        box.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs font-bold text-rose-800';
+        el.textContent = 'Enter valid meters (e.g. 500 or 237 + 250)';
+      } else {
+        box.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs font-bold text-emerald-900';
+        const jointTag = parsed.isJoint ? ` [JOINT: ${parsed.display}]` : '';
+        el.textContent = `${fmt(b)} Bdl × ${fmt(parsed.meters)} m${jointTag} = ${fmt(b * parsed.meters)} m`;
+      }
+    }
+
+    function submitStockIn(e, editVoucherId = '') {
+      e.preventDefault();
+      const brand = document.getElementById('si-brand').value.trim();
+      const spec = document.getElementById('si-spec').value.trim();
+      const size = document.getElementById('si-size').value.trim();
+      const parsed = parseMeterExpression(document.getElementById('si-meter').value);
+      const bundles = Number(document.getElementById('si-bundles').value);
+      const note = document.getElementById('si-note').value.trim();
+      const date = document.getElementById('si-date').value;
+
+      if (!parsed.valid || bundles <= 0) {
+        showToast('Please enter a valid meter length (e.g. 500 or 237 + 250)', 'error');
+        return;
+      }
+
+      if (editVoucherId) {
+        const idx = appState.transactions.findIndex(t => t.voucherId === editVoucherId);
+        if (idx !== -1) {
+          appState.transactions[idx] = {
+            ...appState.transactions[idx],
+            brand, spec, size,
+            meterDisplay: parsed.display,
+            meterLength: parsed.meters,
+            isJoint: parsed.isJoint,
+            bundles,
+            totalMeters: Math.round(parsed.meters * bundles * 100) / 100,
+            note, date
+          };
+        }
+        showToast(`Voucher ${editVoucherId} updated`);
+      } else {
+        const voucherId = nextVoucherId('stockin');
+        appState.transactions.push({
+          voucherId, type: 'stockin', brand, spec, size,
+          meterDisplay: parsed.display,
+          meterLength: parsed.meters,
+          isJoint: parsed.isJoint,
+          bundles,
+          totalMeters: Math.round(parsed.meters * bundles * 100) / 100,
+          note, date,
+          timestamp: Date.now(),
+          recordedBy: appSettings.memberName || 'Admin - Office'
+        });
+        showToast(`Voucher ${voucherId} saved (+${bundles} Bdl)`);
+      }
+
+      autoLearnShortcuts({ brand, spec, size, meterDisplay: parsed.display });
+      saveAll();
+      closeModal();
+      renderAll();
+    }
+
+    // B. Record / Edit Sale Modal
+    let currentSaleEditId = null;
+
+    function openSaleModal(prefill = {}, editTx = null) {
+      const isEdit = !!editTx;
+      currentSaleEditId = isEdit ? editTx.voucherId : null;
+      const { skuList } = computeInventory(currentSaleEditId);
+
+      if (skuList.length === 0) {
+        showToast('No available stock to dispatch. Add Stock In first.', 'error');
+        return;
+      }
+
+      const targetBrand = isEdit ? editTx.brand : prefill.brand;
+      const targetSpec = isEdit ? editTx.spec : prefill.spec;
+      const targetSize = isEdit ? editTx.size : prefill.size;
+
+      const opts = skuList.map(it => {
+        const val = `${it.brand}|||${it.spec}|||${it.size}`;
+        const sel = (targetBrand === it.brand && targetSpec === it.spec && targetSize === it.size) ? 'selected' : '';
+        return `<option value="${esc(val)}" ${sel}>${esc(it.brand)} — ${esc(it.size)} (${esc(it.spec)}) · Avail: ${it.bundles} Bdl</option>`;
+      }).join('');
+
+      openModal(`
+        <div class="px-5 py-4 bg-blue-700 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">${isEdit ? `Edit Sale (${esc(editTx.voucherId)})` : 'Record Sale / Dispatch'}</h3>
+            <p class="text-xs text-blue-100">Smart cascading stock with oversell protection</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
+        </div>
+
+        <form onsubmit="submitSale(event, '${isEdit ? esc(editTx.voucherId) : ''}')" class="p-5 overflow-y-auto space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">1. Select Available SKU *</label>
+            <select id="sl-sku" required onchange="onSaleSkuChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:border-blue-600">${opts}</select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7">
+              <label class="block text-xs font-bold text-slate-700 mb-1">2. Select Roll Length *</label>
+              <select id="sl-meter" required onchange="onSaleMeterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:border-blue-600"></select>
+            </div>
+            <div class="sm:col-span-5">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">3. Bundles *</label>
+                <span id="sl-avail" class="tabular-nums text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">Avail: 0</span>
+              </div>
+              <input id="sl-bundles" type="number" min="1" required oninput="calcSale()" value="${isEdit ? esc(editTx.bundles) : ''}" placeholder="Qty" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between text-xs font-bold text-blue-900">
+            <span>Dispatch Total:</span>
+            <span id="sl-preview" class="tabular-nums text-sm font-extrabold">0 m</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Party / Customer Name *</label>
+            <input id="sl-party" type="text" required oninput="highlightActiveChip('sl-party')" value="${isEdit ? esc(editTx.party || '') : ''}" placeholder="Type or tap party name..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-blue-600" />
+            ${renderChipBar('sl-party', appState.shortcuts.parties)}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Dispatch Note / Vehicle</label>
+              <input id="sl-note" type="text" value="${isEdit ? esc(editTx.note || '') : ''}" placeholder="Optional note..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
+              <input id="sl-date" type="date" required value="${isEdit ? esc(editTx.date) : todayISO()}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm">${isEdit ? 'Update Sale' : 'Confirm Dispatch'}</button>
+          </div>
+        </form>
+      `);
+      onSaleSkuChange(isEdit ? (editTx.meterDisplay || String(editTx.meterLength)) : null);
+      highlightActiveChip('sl-party');
+    }
+
+    function onSaleSkuChange(preferredMeterDisplay = null) {
+      const { skuMap } = computeInventory(currentSaleEditId);
+      const item = skuMap[document.getElementById('sl-sku').value];
+      if (!item) return;
+      const lens = Object.values(item.lengths).filter(l => l.bundles > 0).sort((a, b) => b.meterLength - a.meterLength);
+      const sel = document.getElementById('sl-meter');
+      sel.innerHTML = lens.map(l => {
+        const label = l.isJoint
+          ? `${l.meterDisplay} m [JOINT] = ${l.meterLength} m (${l.bundles} bdl avail)`
+          : `${l.meterLength} m (${l.bundles} bdl avail)`;
+        const selected = preferredMeterDisplay && l.meterDisplay === preferredMeterDisplay ? 'selected' : '';
+        return `<option value="${esc(l.meterDisplay)}" data-meters="${l.meterLength}" data-joint="${l.isJoint ? '1' : '0'}" data-avail="${l.bundles}" ${selected}>${esc(label)}</option>`;
+      }).join('');
+      onSaleMeterChange();
+    }
+
+    function onSaleMeterChange() {
+      const sel = document.getElementById('sl-meter');
+      const avail = Number(sel.options[sel.selectedIndex]?.dataset.avail || 0);
+      document.getElementById('sl-avail').textContent = `Avail: ${avail}`;
+      const inp = document.getElementById('sl-bundles');
+      inp.max = avail;
+      if (Number(inp.value) > avail) inp.value = avail;
+      calcSale();
+    }
+
+    function calcSale() {
+      const sel = document.getElementById('sl-meter');
+      const m = Number(sel?.options[sel.selectedIndex]?.dataset.meters || 0);
+      const b = Number(document.getElementById('sl-bundles')?.value || 0);
+      const el = document.getElementById('sl-preview');
+      if (el) el.textContent = `${fmt(b)} Bdl × ${fmt(m)} m = ${fmt(b * m)} m`;
+    }
+
+    function submitSale(e, editVoucherId = '') {
+      e.preventDefault();
+      const [brand, spec, size] = document.getElementById('sl-sku').value.split('|||');
+      const sel = document.getElementById('sl-meter');
+      const opt = sel.options[sel.selectedIndex];
+      const meterDisplay = opt.value;
+      const meterLength = Number(opt.dataset.meters || 0);
+      const isJoint = opt.dataset.joint === '1';
+      const maxAvail = Number(opt.dataset.avail || 0);
+      const bundles = Number(document.getElementById('sl-bundles').value);
+      const party = document.getElementById('sl-party').value.trim();
+      const note = document.getElementById('sl-note').value.trim();
+      const date = document.getElementById('sl-date').value;
+
+      if (bundles <= 0 || bundles > maxAvail) {
+        showToast(`Only ${maxAvail} bundles available for this roll length.`, 'error');
+        return;
+      }
+
+      if (editVoucherId) {
+        const idx = appState.transactions.findIndex(t => t.voucherId === editVoucherId);
+        if (idx !== -1) {
+          appState.transactions[idx] = {
+            ...appState.transactions[idx],
+            brand, spec, size, meterDisplay, meterLength, isJoint, bundles,
+            totalMeters: Math.round(meterLength * bundles * 100) / 100,
+            party, note, date
+          };
+        }
+        showToast(`Sale voucher ${editVoucherId} updated`);
+      } else {
+        const voucherId = nextVoucherId('sale');
+        appState.transactions.push({
+          voucherId, type: 'sale', brand, spec, size, meterDisplay, meterLength, isJoint, bundles,
+          totalMeters: Math.round(meterLength * bundles * 100) / 100,
+          party, note, date,
+          timestamp: Date.now(),
+          recordedBy: appSettings.memberName || 'Admin - Office'
+        });
+        showToast(`Voucher ${voucherId} dispatched to ${party}`);
+      }
+
+      autoLearnShortcuts({ party });
+      saveAll();
+      closeModal();
+      renderAll();
+    }
+
+    // C. Log / Edit Wastage Modal
+    function openWastageModal(prefill = {}, editTx = null) {
+      const isEdit = !!editTx;
+      openModal(`
+        <div class="px-5 py-4 bg-rose-700 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">${isEdit ? `Edit Wastage (${esc(editTx.voucherId)})` : 'Log Wastage / Scrap'}</h3>
+            <p class="text-xs text-rose-100">Record damaged lengths or extrusion scrap</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
+        </div>
+
+        <form onsubmit="submitWastage(event, '${isEdit ? esc(editTx.voucherId) : ''}')" class="p-5 overflow-y-auto space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Brand Name *</label>
+            <input id="ws-brand" type="text" required oninput="highlightActiveChip('ws-brand')" value="${esc(isEdit ? editTx.brand : (prefill.brand || ''))}" placeholder="Brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderChipBar('ws-brand', appState.shortcuts.brands)}
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Copper Spec *</label>
+            <input id="ws-spec" type="text" required oninput="highlightActiveChip('ws-spec')" value="${esc(isEdit ? editTx.spec : (prefill.spec || ''))}" placeholder="e.g. 265/112" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderChipBar('ws-spec', appState.shortcuts.specs)}
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cable Size *</label>
+            <input id="ws-size" type="text" required oninput="highlightActiveChip('ws-size')" value="${esc(isEdit ? editTx.size : (prefill.size || ''))}" placeholder="e.g. 8 mm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderChipBar('ws-size', appState.shortcuts.sizes)}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pieces *</label>
+              <input id="ws-pieces" type="number" min="1" required value="${isEdit ? esc(editTx.pieces) : ''}" placeholder="e.g. 2" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Waste Meters *</label>
+              <input id="ws-meters" type="number" min="1" step="any" required value="${isEdit ? esc(editTx.totalMeters) : ''}" placeholder="e.g. 40" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Reason / Note</label>
+              <input id="ws-note" type="text" value="${isEdit ? esc(editTx.note || '') : ''}" placeholder="e.g. Insulation tear" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
+              <input id="ws-date" type="date" required value="${isEdit ? esc(editTx.date) : todayISO()}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            </div>
+          </div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">${isEdit ? 'Update Wastage' : 'Save Wastage Voucher'}</button>
+          </div>
+        </form>
+      `);
+      highlightActiveChip('ws-brand');
+      highlightActiveChip('ws-spec');
+      highlightActiveChip('ws-size');
+    }
+
+    function submitWastage(e, editVoucherId = '') {
+      e.preventDefault();
+      const brand = document.getElementById('ws-brand').value.trim();
+      const spec = document.getElementById('ws-spec').value.trim();
+      const size = document.getElementById('ws-size').value.trim();
+      const pieces = Number(document.getElementById('ws-pieces').value);
+      const totalMeters = Number(document.getElementById('ws-meters').value);
+      const note = document.getElementById('ws-note').value.trim();
+      const date = document.getElementById('ws-date').value;
+
+      if (editVoucherId) {
+        const idx = appState.transactions.findIndex(t => t.voucherId === editVoucherId);
+        if (idx !== -1) {
+          appState.transactions[idx] = { ...appState.transactions[idx], brand, spec, size, pieces, totalMeters, note, date };
+        }
+        showToast(`Wastage voucher ${editVoucherId} updated`);
+      } else {
+        const voucherId = nextVoucherId('wastage');
+        appState.transactions.push({
+          voucherId, type: 'wastage', brand, spec, size, pieces, totalMeters, note, date,
+          timestamp: Date.now(),
+          recordedBy: appSettings.memberName || 'Admin - Office'
+        });
+        showToast(`Wastage voucher ${voucherId} logged`);
+      }
+
+      autoLearnShortcuts({ brand, spec, size });
+      saveAll();
+      closeModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. BACKUP, DEMO CLEAR & CSV EXPORTS
+    // =========================================================================
+    function saveMemberName() {
+      const val = document.getElementById('setting-member-name').value.trim();
+      appSettings.memberName = val || 'Admin - Office';
+      saveAll();
+      renderAll();
+      showToast('Operator / Device name updated');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify({ appState, appSettings }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `CableStockPro_Backup_${todayISO()}.json`;
+      a.click();
+      showToast('Backup JSON exported');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const nextState = parsed.appState || parsed;
+          if (!Array.isArray(nextState.transactions)) throw new Error('Invalid');
+          appState = {
+            transactions: nextState.transactions,
+            voucherSeq: nextState.voucherSeq || (1001 + nextState.transactions.length),
+            shortcuts: nextState.shortcuts || JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS)),
+            isDemoData: !!nextState.isDemoData,
+            demoBannerDismissed: !!nextState.demoBannerDismissed
+          };
+          if (parsed.appSettings) appSettings = { ...appSettings, ...parsed.appSettings };
+          saveAll();
+          renderAll();
+          showToast(`Imported ${appState.transactions.length} vouchers successfully!`);
+        } catch (err) {
+          showToast('Invalid JSON backup file', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function dismissDemoBanner() {
+      appState.demoBannerDismissed = true;
+      saveAll();
+      updateSidebarAndBadges();
+    }
+
+    function openClearDemoModal() {
+      openModal(`
+        <div class="p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Clear Ledger &amp; Start Fresh?</h3>
+            <p class="text-xs text-slate-500 mt-1">This clears all current entries and resets voucher numbering to 1001 for your live factory ledger.</p>
+          </div>
+          <div class="flex justify-center gap-2.5 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+            <button onclick="confirmClearDemo()" class="px-5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Yes, Start Fresh</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmClearDemo() {
+      appState.transactions = [];
+      appState.voucherSeq = 1001;
+      appState.isDemoData = false;
+      appState.demoBannerDismissed = true;
+      saveAll();
+      closeModal();
+      renderAll();
+      showToast('Ledger cleared — ready for live factory entries!', 'info');
+    }
+
+    function downloadCSV(name, headers, rows) {
+      const csv = [headers.join(','), ...rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = name;
+      a.click();
+      showToast('CSV downloaded');
+    }
+
+    function exportInventoryCSV() {
+      const { detailedList } = computeInventory();
+      downloadCSV(`CableStock_Inventory_${todayISO()}.csv`,
+        ['Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Produced (Bdl)', 'Sold (Bdl)', 'Available (Bdl)', 'Available Meters'],
+        detailedList.map(i => [i.spec, i.brand, i.size, i.meterDisplay, i.isJoint ? 'YES' : 'NO', i.meterLength, i.produced, i.sold, i.bundles, i.totalMeters])
+      );
+    }
+
+    function exportHistoryCSV() {
+      downloadCSV(`CableStock_History_${todayISO()}.csv`,
+        ['Voucher ID', 'Date', 'Timestamp', 'Type', 'Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Bundles', 'Pieces', 'Total Meters', 'Party', 'Note', 'Operator'],
+        appState.transactions.map(t => [t.voucherId, t.date, formatTimestamp(t.timestamp), t.type, t.spec, t.brand, t.size, t.meterDisplay || t.meterLength || '', t.isJoint ? 'YES' : 'NO', t.meterLength || '', t.bundles || '', t.pieces || '', t.totalMeters, t.party || '', t.note || '', t.recordedBy || ''])
+      );
+    }
+
+    // =========================================================================
+    // 9. BOOT APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAll();
+      switchTab('dashboard');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
