@@ -156,7 +156,7 @@
         <!-- Desktop Global Search -->
         <div class="hidden lg:flex items-center flex-1 max-w-md relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="global-search" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search brand, copper spec, joint roll, party, voucher..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all" />
+          <input id="global-search" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search brand, XLPE/PVC, spec, joint roll, party..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all" />
         </div>
 
         <!-- Primary Action Buttons -->
@@ -286,7 +286,7 @@
               <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
                   <h2 class="text-sm font-extrabold text-slate-900">Live Stock Summary</h2>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Tap any SKU for roll lengths &amp; quick actions</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Tap any SKU for roll lengths, location photo &amp; quick actions</p>
                 </div>
                 <button onclick="switchTab('inventory')" class="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1">
                   Full Inventory <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -316,7 +316,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Live Inventory</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Real-time sellable stock including straight &amp; JOINT rolls</p>
+              <p class="text-xs text-slate-500 mt-0.5">Real-time sellable stock — PVC, XLPE, House Wire, Aluminium &amp; Joint Rolls</p>
             </div>
             <button onclick="exportInventoryCSV()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -326,11 +326,12 @@
 
           <!-- Filters Bar -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
               <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search brand, spec, size, joint..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
+                <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search brand, spec, joint..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
               </div>
+              <select id="inv-category" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
               <select id="inv-brand" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
               <select id="inv-spec" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
               <select id="inv-size" onchange="renderInventory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600"></select>
@@ -400,7 +401,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Transaction Register</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Tap any voucher row to view full details, edit, or delete</p>
+              <p class="text-xs text-slate-500 mt-0.5">Tap any voucher row to view full details, photo, edit, or delete</p>
             </div>
             <div class="flex items-center gap-2 no-print">
               <button onclick="exportHistoryCSV()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
@@ -416,11 +417,12 @@
 
           <!-- History Filters -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input id="hist-search" type="text" oninput="renderHistory()" placeholder="Voucher ID, party, note, brand, joint..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
+                <input id="hist-search" type="text" oninput="renderHistory()" placeholder="Voucher ID, party, note, batch..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-blue-600" />
               </div>
+              <select id="hist-category" onchange="renderHistory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium"></select>
               <select id="hist-brand" onchange="renderHistory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium"></select>
               <select id="hist-spec" onchange="renderHistory()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium"></select>
             </div>
@@ -472,7 +474,7 @@
             <!-- JSON Backup & Restore -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
               <h2 class="text-sm font-extrabold text-slate-900">Portable JSON Backup &amp; Restore</h2>
-              <p class="text-xs text-slate-500 leading-relaxed">Export your complete factory ledger (all vouchers + custom shortcuts) as a single `.json` file to move between mobile and desktop anytime.</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Export your complete factory ledger (all vouchers, photos &amp; custom shortcuts) as a single `.json` file to move between mobile and desktop anytime.</p>
               <div class="grid grid-cols-2 gap-3">
                 <button onclick="exportBackupJSON()" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -494,7 +496,7 @@
             <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
               <div class="flex items-center justify-between">
                 <h2 class="text-sm font-extrabold text-slate-900">Auto-Learned Shortcut Chips</h2>
-                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">Auto-Growing</span>
+                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">Smart Suggestions</span>
               </div>
               <div id="shortcuts-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
             </div>
@@ -535,21 +537,32 @@
     <div id="modal-panel" class="modal-panel relative bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden z-10"></div>
   </div>
 
+  <!-- LIGHTBOX PHOTO PREVIEW -->
+  <div id="photo-lightbox" onclick="closePhotoLightbox()" class="fixed inset-0 z-[70] hidden bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4 cursor-pointer">
+    <div class="relative max-w-2xl w-full flex flex-col items-center">
+      <img id="photo-lightbox-img" src="" alt="Location Photo" class="max-h-[82vh] w-auto rounded-2xl shadow-2xl border border-slate-700" />
+      <button type="button" onclick="closePhotoLightbox()" class="mt-3 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Close Photo</button>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast-root" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none"></div>
 
   <script>
     // =========================================================================
-    // 1. STATE, STORAGE & JOINT METER PARSER
+    // 1. STATE, STORAGE, CATEGORIES & JOINT METER PARSER
     // =========================================================================
     const DATA_KEY = 'cablestock_pro_erp_v4_data';
     const SETTINGS_KEY = 'cablestock_pro_erp_v4_settings';
 
+    const PRODUCT_CATEGORIES = ['PVC', 'XLPE', 'House Wire', 'Aluminium'];
+    const PRIMARY_SIZES = ['2.5 mm', '4 mm', '6 mm', '8 mm', '10 mm'];
+
     const DEFAULT_SHORTCUTS = {
       brands: ['M-Tech', 'Deepflex', 'Bluecon'],
       specs: ['265/112', '280/112', '280/140'],
-      sizes: ['1.5 mm', '2.5 mm', '4 mm', '6 mm', '8 mm', '10 mm'],
-      meters: ['500', '420', '419', '100', '250 + 250'],
+      sizes: ['2.5 mm', '4 mm', '6 mm', '8 mm', '10 mm', '1.5 mm'],
+      meters: ['500', '420', '419', '250 + 250', '100'],
       parties: ['Patel Electricals', 'Shreeji Traders']
     };
 
@@ -571,10 +584,29 @@
       historyType: 'all'
     };
 
-    /**
-     * Safely parses normal meter numbers ("500") or joint expressions ("237 + 250", "200+150+100").
-     * Returns { valid, display, meters, isJoint }
-     */
+    // Temporary form state for Stock-In (photo + auto-fill tracking)
+    let stockInFormState = {
+      photoDataUrl: '',
+      category: 'PVC',
+      manualFields: {}
+    };
+    let wastageFormState = {
+      category: 'PVC'
+    };
+
+    function getCategoryStyle(cat) {
+      const c = cat || 'PVC';
+      if (c === 'XLPE') return 'bg-purple-50 text-purple-700 border-purple-200';
+      if (c === 'House Wire') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (c === 'Aluminium') return 'bg-orange-50 text-orange-700 border-orange-200';
+      return 'bg-teal-50 text-teal-700 border-teal-200'; // PVC
+    }
+
+    function renderCategoryBadge(cat) {
+      const c = cat || 'PVC';
+      return `<span class="px-1.5 py-0.5 rounded border text-[10px] font-extrabold ${getCategoryStyle(c)}">${esc(c)}</span>`;
+    }
+
     function parseMeterExpression(raw) {
       const str = String(raw ?? '').trim();
       if (!str) return { valid: false, display: '', meters: 0, isJoint: false };
@@ -594,7 +626,6 @@
         sum += num;
         cleanParts.push(String(num));
       }
-      // Round to avoid floating point noise
       sum = Math.round(sum * 100) / 100;
       return {
         valid: true,
@@ -658,7 +689,7 @@
         localStorage.setItem(DATA_KEY, JSON.stringify(appState));
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
       } catch (e) {
-        showToast('Local storage error. Please export backup.', 'error');
+        showToast('Storage full! Export backup or remove old photos.', 'error');
       }
     }
 
@@ -700,13 +731,13 @@
       appState.voucherSeq = 1001;
       appState.shortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
       appState.transactions = [
-        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 18, totalMeters: 9000, note: 'Batch #MT-01', date: d1, timestamp: now - 250000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '237 + 250', meterLength: 487, isJoint: true, bundles: 4, totalMeters: 1948, note: 'Power cut joint roll', date: d2, timestamp: now - 190000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 12, totalMeters: 6000, note: 'Batch #DF-04', date: d2, timestamp: now - 160000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('stockin'), type: 'stockin', brand: 'Bluecon', spec: '280/112', size: '8 mm', meterDisplay: '419', meterLength: 419, isJoint: false, bundles: 8, totalMeters: 3352, note: 'Morning shift', date: d3, timestamp: now - 120000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('sale'), type: 'sale', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 6, totalMeters: 3000, party: 'Patel Electricals', note: 'Tempo #GJ-01', date: d3, timestamp: now - 60000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('sale'), type: 'sale', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 4, totalMeters: 2000, party: 'Shreeji Traders', note: 'Urgent dispatch', date: today, timestamp: now - 18000000, recordedBy: 'Admin - Office' },
-        { voucherId: nextVoucherId('wastage'), type: 'wastage', brand: 'Bluecon', spec: '280/112', size: '8 mm', pieces: 3, totalMeters: 45, note: 'Extrusion joint cut', date: today, timestamp: now - 6000000, recordedBy: 'Admin - Office' }
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', category: 'PVC', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 18, totalMeters: 9000, batchNo: 'MT-01', shift: 'Day', qcStatus: 'Pass', note: 'Batch #MT-01', date: d1, timestamp: now - 250000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', category: 'PVC', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '237 + 250', meterLength: 487, isJoint: true, bundles: 4, totalMeters: 1948, note: 'Power cut joint roll', date: d2, timestamp: now - 190000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', category: 'XLPE', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 12, totalMeters: 6000, batchNo: 'DF-04', note: 'XLPE Batch #DF-04', date: d2, timestamp: now - 160000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('stockin'), type: 'stockin', category: 'PVC', brand: 'Bluecon', spec: '280/112', size: '8 mm', meterDisplay: '419', meterLength: 419, isJoint: false, bundles: 8, totalMeters: 3352, shift: 'Day', note: 'Morning shift', date: d3, timestamp: now - 120000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('sale'), type: 'sale', category: 'PVC', brand: 'M-Tech', spec: '265/112', size: '8 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 6, totalMeters: 3000, party: 'Patel Electricals', note: 'Tempo #GJ-01', date: d3, timestamp: now - 60000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('sale'), type: 'sale', category: 'XLPE', brand: 'Deepflex', spec: '265/112', size: '10 mm', meterDisplay: '500', meterLength: 500, isJoint: false, bundles: 4, totalMeters: 2000, party: 'Shreeji Traders', note: 'Urgent dispatch', date: today, timestamp: now - 18000000, recordedBy: 'Admin - Office' },
+        { voucherId: nextVoucherId('wastage'), type: 'wastage', category: 'PVC', brand: 'Bluecon', spec: '280/112', size: '8 mm', pieces: 3, totalMeters: 45, note: 'Extrusion joint cut', date: today, timestamp: now - 6000000, recordedBy: 'Admin - Office' }
       ];
       appState.isDemoData = true;
       appState.demoBannerDismissed = false;
@@ -729,7 +760,7 @@
     }
 
     // =========================================================================
-    // 2. INVENTORY ENGINE (DISTINGUISHES STRAIGHT vs JOINT ROLLS)
+    // 2. INVENTORY ENGINE (CATEGORY + STRAIGHT/JOINT ROLL AWARE)
     // =========================================================================
     function computeInventory(excludeVoucherId = null) {
       const detailedMap = {};
@@ -742,6 +773,8 @@
 
       appState.transactions.forEach(tx => {
         if (excludeVoucherId && tx.voucherId === excludeVoucherId) return;
+
+        const cat = tx.category || 'PVC';
 
         if (tx.type === 'stockin') {
           totalInBdl += Number(tx.bundles || 0);
@@ -768,14 +801,16 @@
         const bQty = Number(tx.bundles || 0);
         const mQty = Number(tx.totalMeters || (bQty * mLen));
 
-        const dKey = `${tx.brand}|||${tx.spec}|||${tx.size}|||${mDisplay}`;
+        const dKey = `${tx.brand}|||${tx.spec}|||${tx.size}|||${cat}|||${mDisplay}`;
         if (!detailedMap[dKey]) {
           detailedMap[dKey] = {
-            brand: tx.brand, spec: tx.spec, size: tx.size,
+            brand: tx.brand, spec: tx.spec, size: tx.size, category: cat,
             meterDisplay: mDisplay, meterLength: mLen, isJoint,
-            produced: 0, sold: 0, bundles: 0, totalMeters: 0
+            produced: 0, sold: 0, bundles: 0, totalMeters: 0, hasPhoto: false
           };
         }
+        if (tx.photo) detailedMap[dKey].hasPhoto = true;
+
         if (tx.type === 'stockin') {
           detailedMap[dKey].produced += bQty;
           detailedMap[dKey].bundles += bQty;
@@ -786,10 +821,12 @@
           detailedMap[dKey].totalMeters -= mQty;
         }
 
-        const sKey = `${tx.brand}|||${tx.spec}|||${tx.size}`;
+        const sKey = `${tx.brand}|||${tx.spec}|||${tx.size}|||${cat}`;
         if (!skuMap[sKey]) {
-          skuMap[sKey] = { brand: tx.brand, spec: tx.spec, size: tx.size, bundles: 0, totalMeters: 0, lengths: {} };
+          skuMap[sKey] = { brand: tx.brand, spec: tx.spec, size: tx.size, category: cat, bundles: 0, totalMeters: 0, lengths: {}, latestPhoto: '' };
         }
+        if (tx.photo) skuMap[sKey].latestPhoto = tx.photo;
+
         const sign = tx.type === 'stockin' ? 1 : -1;
         skuMap[sKey].bundles += sign * bQty;
         skuMap[sKey].totalMeters += sign * mQty;
@@ -803,7 +840,7 @@
 
       const detailedList = Object.values(detailedMap)
         .filter(x => x.bundles > 0)
-        .sort((a, b) => a.spec.localeCompare(b.spec) || a.brand.localeCompare(b.brand) || a.size.localeCompare(b.size) || b.meterLength - a.meterLength);
+        .sort((a, b) => a.category.localeCompare(b.category) || a.spec.localeCompare(b.spec) || a.brand.localeCompare(b.brand) || a.size.localeCompare(b.size) || b.meterLength - a.meterLength);
 
       const skuList = Object.values(skuMap)
         .filter(x => x.bundles > 0)
@@ -863,9 +900,11 @@
       const specs = [...new Set([...appState.shortcuts.specs, ...appState.transactions.map(t => t.spec).filter(Boolean)])].sort();
       const sizes = [...new Set([...appState.shortcuts.sizes, ...appState.transactions.map(t => t.size).filter(Boolean)])].sort();
 
+      fill('inv-category', PRODUCT_CATEGORIES, 'All Categories');
       fill('inv-brand', brands, 'All Brands');
       fill('inv-spec', specs, 'All Copper Specs');
       fill('inv-size', sizes, 'All Cable Sizes');
+      fill('hist-category', PRODUCT_CATEGORIES, 'All Categories');
       fill('hist-brand', brands, 'All Brands');
       fill('hist-spec', specs, 'All Copper Specs');
     }
@@ -890,10 +929,13 @@
       } else {
         lowStrip.classList.remove('hidden');
         document.getElementById('low-stock-cards').innerHTML = lowStockList.slice(0, 6).map(it => `
-          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="text-left bg-white hover:bg-amber-50/40 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm transition-all active:scale-[0.98]">
+          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}','${esc(it.category)}')" class="text-left bg-white hover:bg-amber-50/40 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-sm transition-all active:scale-[0.98]">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-slate-900 truncate">${esc(it.brand)} · ${esc(it.size)}</div>
-              <div class="text-[11px] font-medium text-slate-500">Spec: ${esc(it.spec)} · <span class="tabular-nums">${fmt(it.totalMeters)} m</span></div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-900 truncate">${esc(it.brand)} · ${esc(it.size)}</span>
+                ${renderCategoryBadge(it.category)}
+              </div>
+              <div class="text-[11px] font-medium text-slate-500 mt-0.5">Spec: ${esc(it.spec)} · <span class="tabular-nums">${fmt(it.totalMeters)} m</span></div>
             </div>
             <span class="tabular-nums px-2 py-1 rounded-lg text-xs font-extrabold shrink-0 ${it.bundles <= 5 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${it.bundles} Bdl</span>
           </button>
@@ -906,13 +948,15 @@
         dashStock.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">No active inventory. Click <strong>+ Stock In</strong> to begin.</div>`;
       } else {
         dashStock.innerHTML = detailedList.slice(0, 7).map(it => `
-          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors group">
+          <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}','${esc(it.category)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors group">
             <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-sm font-bold text-slate-900">${esc(it.brand)}</span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${esc(it.size)}</span>
+                ${renderCategoryBadge(it.category)}
                 <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(it.spec)}</span>
                 ${it.isJoint ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">JOINT</span>` : ''}
+                ${it.hasPhoto ? `<span title="Location photo saved" class="text-[11px]">📷</span>` : ''}
               </div>
               <div class="tabular-nums text-xs text-slate-500 mt-0.5">
                 ${it.isJoint ? `${esc(it.meterDisplay)} m (= ${fmt(it.meterLength)} m)` : `${fmt(it.meterLength)} m / Bdl`} · Total ${fmt(it.totalMeters)} m
@@ -949,7 +993,9 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="tabular-nums px-1.5 py-0.5 rounded border text-[10px] font-extrabold ${badge}">${esc(tx.voucherId)}</span>
               <span class="text-sm font-bold text-slate-900 truncate">${esc(tx.brand)} · ${esc(tx.size)}</span>
+              ${renderCategoryBadge(tx.category)}
               ${tx.isJoint ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">JOINT</span>` : ''}
+              ${tx.photo ? `<span title="Location photo attached" class="text-[11px]">📷</span>` : ''}
             </div>
             <div class="text-xs text-slate-500 mt-0.5 truncate">${detailSub} · <span class="text-slate-400">${esc(tx.date)}</span></div>
           </div>
@@ -973,15 +1019,17 @@
     function renderInventory() {
       const { detailedList, skuList } = computeInventory();
       const q = (document.getElementById('inv-search').value || '').toLowerCase().trim();
+      const fCat = document.getElementById('inv-category').value;
       const fBrand = document.getElementById('inv-brand').value;
       const fSpec = document.getElementById('inv-spec').value;
       const fSize = document.getElementById('inv-size').value;
 
       const filterItem = x => {
+        if (fCat && (x.category || 'PVC') !== fCat) return false;
         if (fBrand && x.brand !== fBrand) return false;
         if (fSpec && x.spec !== fSpec) return false;
         if (fSize && x.size !== fSize) return false;
-        if (q && !`${x.brand} ${x.spec} ${x.size} ${x.meterDisplay || ''} ${x.meterLength || ''} ${x.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
+        if (q && !`${x.category || 'PVC'} ${x.brand} ${x.spec} ${x.size} ${x.meterDisplay || ''} ${x.meterLength || ''} ${x.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
         return true;
       };
 
@@ -999,7 +1047,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="px-5 py-3">Copper Spec</th>
+                  <th class="px-5 py-3">Category / Spec</th>
                   <th class="px-4 py-3">Brand</th>
                   <th class="px-4 py-3">Size</th>
                   <th class="px-4 py-3">Roll Length</th>
@@ -1010,9 +1058,14 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${rows.map(r => `
-                  <tr onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}')" class="hover:bg-blue-50/40 cursor-pointer transition-colors">
-                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold">${esc(r.spec)}</span></td>
-                    <td class="px-4 py-3.5 font-bold text-slate-900">${esc(r.brand)}</td>
+                  <tr onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}','${esc(r.category)}')" class="hover:bg-blue-50/40 cursor-pointer transition-colors">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${renderCategoryBadge(r.category)}
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold">${esc(r.spec)}</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 font-bold text-slate-900">${esc(r.brand)} ${r.hasPhoto ? '<span title="Photo saved" class="text-xs ml-1">📷</span>' : ''}</td>
                     <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-bold">${esc(r.size)}</span></td>
                     <td class="px-4 py-3.5">${renderLengthBadge(r.meterDisplay, r.meterLength, r.isJoint)}</td>
                     <td class="px-4 py-3.5 text-right tabular-nums font-semibold text-slate-600">${fmt(r.produced)} Bdl</td>
@@ -1028,12 +1081,14 @@
           </div>
           <div class="md:hidden space-y-2.5">
             ${rows.map(r => `
-              <button onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}')" class="w-full text-left bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3 active:scale-[0.99]">
+              <button onclick="openItemDetailModal('${esc(r.brand)}','${esc(r.spec)}','${esc(r.size)}','${esc(r.category)}')" class="w-full text-left bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3 active:scale-[0.99]">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-sm font-bold text-slate-900">${esc(r.brand)}</span>
                     <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">${esc(r.size)}</span>
+                    ${renderCategoryBadge(r.category)}
                     <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(r.spec)}</span>
+                    ${r.hasPhoto ? '<span class="text-xs">📷</span>' : ''}
                   </div>
                   <div class="mt-1.5">${renderLengthBadge(r.meterDisplay, r.meterLength, r.isJoint, true)}</div>
                 </div>
@@ -1054,7 +1109,7 @@
         }
         const groups = {};
         items.forEach(it => {
-          const gk = `Spec ${it.spec} — ${it.brand}`;
+          const gk = `[${it.category}] Spec ${it.spec} — ${it.brand}`;
           if (!groups[gk]) groups[gk] = [];
           groups[gk].push(it);
         });
@@ -1076,7 +1131,7 @@
                       : `<span class="tabular-nums px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${fmt(l.meterLength)}m × ${l.bundles}</span>`
                   ).join(' ');
                   return `
-                    <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3">
+                    <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}','${esc(it.category)}')" class="w-full text-left px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-3">
                       <div>
                         <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">${esc(it.size)}</span>
                         <div class="flex flex-wrap gap-1.5 mt-1.5">${chips}</div>
@@ -1159,14 +1214,16 @@
 
     function renderHistory() {
       const q = (document.getElementById('hist-search').value || '').toLowerCase().trim();
+      const fCat = document.getElementById('hist-category').value;
       const fBrand = document.getElementById('hist-brand').value;
       const fSpec = document.getElementById('hist-spec').value;
 
       const rows = appState.transactions.filter(tx => {
         if (ui.historyType !== 'all' && tx.type !== ui.historyType) return false;
+        if (fCat && (tx.category || 'PVC') !== fCat) return false;
         if (fBrand && tx.brand !== fBrand) return false;
         if (fSpec && tx.spec !== fSpec) return false;
-        if (q && !`${tx.voucherId} ${tx.brand} ${tx.spec} ${tx.size} ${tx.meterDisplay || ''} ${tx.party || ''} ${tx.note || ''} ${tx.date} ${tx.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
+        if (q && !`${tx.voucherId} ${tx.category || 'PVC'} ${tx.brand} ${tx.spec} ${tx.size} ${tx.meterDisplay || ''} ${tx.party || ''} ${tx.note || ''} ${tx.batchNo || ''} ${tx.date} ${tx.isJoint ? 'joint' : ''}`.toLowerCase().includes(q)) return false;
         return true;
       }).sort((a, b) => b.timestamp - a.timestamp);
 
@@ -1198,7 +1255,14 @@
                   <tr onclick="openVoucherDetailModal('${esc(tx.voucherId)}')" class="hover:bg-blue-50/40 cursor-pointer transition-colors">
                     <td class="px-5 py-3.5"><span class="tabular-nums px-2 py-0.5 rounded border text-xs font-extrabold ${badge}">${esc(tx.voucherId)}</span></td>
                     <td class="px-4 py-3.5 text-xs text-slate-600 font-medium whitespace-nowrap">${formatTimestamp(tx.timestamp)}</td>
-                    <td class="px-4 py-3.5"><div class="font-bold text-slate-900">${esc(tx.brand)} · ${esc(tx.size)}</div><div class="text-xs text-slate-500">Spec: ${esc(tx.spec)}</div></td>
+                    <td class="px-4 py-3.5">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-bold text-slate-900">${esc(tx.brand)} · ${esc(tx.size)}</span>
+                        ${renderCategoryBadge(tx.category)}
+                        ${tx.photo ? '<span title="Photo attached" class="text-xs">📷</span>' : ''}
+                      </div>
+                      <div class="text-xs text-slate-500">Spec: ${esc(tx.spec)}${tx.batchNo ? ` · Batch: ${esc(tx.batchNo)}` : ''}</div>
+                    </td>
                     <td class="px-4 py-3.5">${tx.type === 'wastage' ? '<span class="text-xs text-slate-400">Scrap</span>' : renderLengthBadge(tx.meterDisplay || tx.meterLength, tx.meterLength, tx.isJoint)}</td>
                     <td class="px-4 py-3.5 text-xs text-slate-600">${tx.party ? `<strong class="text-slate-800">${esc(tx.party)}</strong>` : esc(tx.note || '—')}</td>
                     <td class="px-4 py-3.5 text-right tabular-nums font-bold ${isIn ? 'text-emerald-700' : isSale ? 'text-blue-700' : 'text-rose-700'}">${tx.type === 'wastage' ? fmt(tx.pieces) + ' Pcs' : `${isIn ? '+' : '-'}${fmt(tx.bundles)} Bdl`}</td>
@@ -1285,7 +1349,7 @@
     }
 
     // =========================================================================
-    // 5. MODAL, TOAST & SHORTCUT CHIP HELPERS
+    // 5. MODAL, TOAST, LIGHTBOX & SMART COLLAPSIBLE CHIP HELPERS
     // =========================================================================
     function openModal(html) {
       const root = document.getElementById('modal-root');
@@ -1300,6 +1364,18 @@
       root.classList.remove('flex');
       document.body.style.overflow = '';
     }
+    function openPhotoLightbox(src) {
+      if (!src) return;
+      document.getElementById('photo-lightbox-img').src = src;
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
     function showToast(msg, type = 'success') {
       const cls = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-900 text-white' : 'bg-emerald-600 text-white';
       const el = document.createElement('div');
@@ -1311,17 +1387,63 @@
       setTimeout(() => { if (root.contains(el)) el.remove(); }, 2800);
     }
 
-    function renderChipBar(inputId, items, suffix = '', onAfterClick = '') {
+    /**
+     * Renders a clean, clutter-free chip bar with maxVisible chips + "+ More (N)" toggle
+     * plus a <datalist> for instant autocomplete when typing!
+     */
+    function renderSmartChipBar(inputId, items, { maxVisible = 3, suffix = '', onAfterClick = '', prioritize = null } = {}) {
+      let ordered = [...items];
+      if (Array.isArray(prioritize) && prioritize.length > 0) {
+        const pLower = prioritize.map(x => x.toLowerCase());
+        const top = [];
+        const rest = [];
+        prioritize.forEach(p => {
+          const found = ordered.find(x => x.toLowerCase() === p.toLowerCase());
+          if (found) top.push(found);
+        });
+        ordered.forEach(x => {
+          if (!pLower.includes(x.toLowerCase())) rest.push(x);
+        });
+        ordered = [...top, ...rest];
+      }
+
+      const visible = ordered.slice(0, maxVisible);
+      const hidden = ordered.slice(maxVisible);
+      const dlId = `dl-${inputId}`;
+
+      const makeBtn = val => `
+        <button type="button" data-chip-val="${esc(val)}" onclick="selectShortcutChip('${inputId}', '${esc(val)}'); ${onAfterClick}"
+          class="chip-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-semibold transition-all active:scale-95">
+          ${esc(val)}${suffix}
+        </button>
+      `;
+
       return `
-        <div class="flex flex-wrap gap-1.5 mt-2" data-chip-for="${inputId}">
-          ${items.map(val => `
-            <button type="button" data-chip-val="${esc(val)}" onclick="selectShortcutChip('${inputId}', '${esc(val)}'); ${onAfterClick}"
-              class="chip-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-semibold transition-all active:scale-95">
-              ${esc(val)}${suffix}
+        <datalist id="${dlId}">
+          ${ordered.map(v => `<option value="${esc(v)}"></option>`).join('')}
+        </datalist>
+        <div class="flex flex-wrap items-center gap-1.5 mt-2" data-chip-for="${inputId}">
+          ${visible.map(makeBtn).join('')}
+          ${hidden.length > 0 ? `
+            <span id="more-chips-${inputId}" class="hidden flex-wrap items-center gap-1.5" style="display:none;">
+              ${hidden.map(makeBtn).join('')}
+            </span>
+            <button type="button" id="more-btn-${inputId}" onclick="toggleMoreChips('${inputId}', ${hidden.length})"
+              class="px-2.5 py-1 rounded-lg border border-dashed border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold transition-all">
+              + More (${hidden.length})
             </button>
-          `).join('')}
+          ` : ''}
         </div>
       `;
+    }
+
+    function toggleMoreChips(inputId, count) {
+      const box = document.getElementById(`more-chips-${inputId}`);
+      const btn = document.getElementById(`more-btn-${inputId}`);
+      if (!box || !btn) return;
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'contents' : 'none';
+      btn.textContent = isHidden ? 'Less ▲' : `+ More (${count})`;
     }
 
     function selectShortcutChip(inputId, val) {
@@ -1353,11 +1475,56 @@
       calcStockIn();
     }
 
+    // Compress uploaded photo to lightweight JPEG for localStorage safety
+    function handlePhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 480;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          stockInFormState.photoDataUrl = canvas.toDataURL('image/jpeg', 0.62);
+          updatePhotoPreviewUI();
+          showToast('Location photo attached', 'info');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeStockInPhoto() {
+      stockInFormState.photoDataUrl = '';
+      const inp = document.getElementById('si-photo-input');
+      if (inp) inp.value = '';
+      updatePhotoPreviewUI();
+    }
+
+    function updatePhotoPreviewUI() {
+      const box = document.getElementById('si-photo-preview-box');
+      const img = document.getElementById('si-photo-preview-img');
+      if (!box || !img) return;
+      if (stockInFormState.photoDataUrl) {
+        img.src = stockInFormState.photoDataUrl;
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+      } else {
+        img.src = '';
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }
+    }
+
     // =========================================================================
     // 6. CLICKABLE DETAIL POP-UP MODALS
     // =========================================================================
 
-    // A. KPI Breakdown Modal
     function openKpiModal(metric) {
       const { skuList, lowStockList, totals } = computeInventory();
       let title = '', sub = '', body = '';
@@ -1369,10 +1536,13 @@
         body = list.length === 0
           ? `<p class="text-sm text-slate-400 text-center py-6">No items in this category.</p>`
           : list.map(it => `
-            <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}')" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 flex items-center justify-between gap-2 transition-colors">
+            <button onclick="openItemDetailModal('${esc(it.brand)}','${esc(it.spec)}','${esc(it.size)}','${esc(it.category)}')" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 flex items-center justify-between gap-2 transition-colors">
               <div>
-                <div class="text-sm font-bold text-slate-900">${esc(it.brand)} · ${esc(it.size)}</div>
-                <div class="text-xs text-slate-500">Spec: ${esc(it.spec)}</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-900">${esc(it.brand)} · ${esc(it.size)}</span>
+                  ${renderCategoryBadge(it.category)}
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">Spec: ${esc(it.spec)}</div>
               </div>
               <div class="text-right tabular-nums">
                 <div class="text-sm font-extrabold ${it.bundles <= 10 ? 'text-amber-600' : 'text-emerald-700'}">${fmt(it.bundles)} Bdl</div>
@@ -1384,7 +1554,8 @@
         const txs = appState.transactions.filter(t => t.type === metric);
         const map = {};
         txs.forEach(t => {
-          const k = `${t.brand} · ${t.size} (${t.spec})`;
+          const cat = t.category || 'PVC';
+          const k = `[${cat}] ${t.brand} · ${t.size} (${t.spec})`;
           if (!map[k]) map[k] = { label: k, bundles: 0, pieces: 0, meters: 0 };
           map[k].bundles += Number(t.bundles || 0);
           map[k].pieces += Number(t.pieces || 0);
@@ -1423,10 +1594,10 @@
       `);
     }
 
-    // B. Detailed SKU Stock Pop-up
-    function openItemDetailModal(brand, spec, size) {
+    function openItemDetailModal(brand, spec, size, category = 'PVC') {
+      const cat = category || 'PVC';
       const { skuMap } = computeInventory();
-      const item = skuMap[`${brand}|||${spec}|||${size}`] || { brand, spec, size, bundles: 0, totalMeters: 0, lengths: {} };
+      const item = skuMap[`${brand}|||${spec}|||${size}|||${cat}`] || { brand, spec, size, category: cat, bundles: 0, totalMeters: 0, lengths: {}, latestPhoto: '' };
       const lengths = Object.values(item.lengths).filter(l => l.bundles > 0).sort((a, b) => b.meterLength - a.meterLength);
       const statusBadge = item.bundles <= 0
         ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-200 text-[11px] font-bold">OUT OF STOCK</span>`
@@ -1435,16 +1606,17 @@
         : `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">IN STOCK</span>`;
 
       const skuHistory = appState.transactions
-        .filter(t => t.brand === brand && t.spec === spec && t.size === size)
+        .filter(t => t.brand === brand && t.spec === spec && t.size === size && (t.category || 'PVC') === cat)
         .sort((a, b) => b.timestamp - a.timestamp)
         .slice(0, 6);
 
       openModal(`
         <div class="px-5 py-4 bg-[#0F172A] text-white flex items-start justify-between">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               ${statusBadge}
-              <span class="text-xs text-slate-300 font-semibold">Copper Spec: ${esc(spec)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-white/15 text-white text-[11px] font-bold">${esc(cat)}</span>
+              <span class="text-xs text-slate-300 font-semibold">Spec: ${esc(spec)}</span>
             </div>
             <h3 class="text-lg font-extrabold mt-1">${esc(brand)} — ${esc(size)}</h3>
           </div>
@@ -1462,6 +1634,16 @@
               <div class="tabular-nums text-2xl font-extrabold text-slate-900 mt-0.5">${fmt(item.totalMeters)} <span class="text-xs font-semibold text-slate-500">m</span></div>
             </div>
           </div>
+
+          ${item.latestPhoto ? `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+              <img onclick="openPhotoLightbox('${item.latestPhoto}')" src="${item.latestPhoto}" alt="Location" class="w-16 h-16 rounded-xl object-cover border border-slate-300 cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-800">📍 Saved Godown Location Photo</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Tap photo to zoom &amp; check bundle spot</div>
+              </div>
+            </div>
+          ` : ''}
 
           <div>
             <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Available Roll Lengths (Straight &amp; Joint)</h4>
@@ -1498,14 +1680,13 @@
         </div>
 
         <div class="p-4 border-t border-slate-200 bg-slate-50 grid grid-cols-3 gap-2">
-          <button onclick="openStockInModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Add Stock</button>
-          <button onclick="openSaleModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm ${item.bundles <= 0 ? 'opacity-40 pointer-events-none' : ''}">Record Sale</button>
-          <button onclick="openWastageModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}'})" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">Log Wastage</button>
+          <button onclick="openStockInModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}',category:'${esc(cat)}'})" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Add Stock</button>
+          <button onclick="openSaleModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}',category:'${esc(cat)}'})" class="py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm ${item.bundles <= 0 ? 'opacity-40 pointer-events-none' : ''}">Record Sale</button>
+          <button onclick="openWastageModal({brand:'${esc(brand)}',spec:'${esc(spec)}',size:'${esc(size)}',category:'${esc(cat)}'})" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">Log Wastage</button>
         </div>
       `);
     }
 
-    // C. Party Dispatch Summary Modal
     function openPartyDetailModal(partyName) {
       const { partyMap } = computeInventory();
       const p = partyMap[partyName];
@@ -1541,7 +1722,6 @@
       `);
     }
 
-    // D. Voucher Detail Modal (Clean Edit & Delete in Footer)
     function openVoucherDetailModal(voucherId) {
       const tx = appState.transactions.find(t => t.voucherId === voucherId);
       if (!tx) return;
@@ -1554,6 +1734,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="tabular-nums px-2 py-0.5 rounded bg-white/20 text-xs font-extrabold">${esc(tx.voucherId)}</span>
+              <span class="px-2 py-0.5 rounded bg-white/20 text-xs font-bold">${esc(tx.category || 'PVC')}</span>
               <span class="text-xs opacity-90">${formatTimestamp(tx.timestamp)}</span>
             </div>
             <h3 class="text-base font-extrabold mt-1">${title}</h3>
@@ -1589,6 +1770,21 @@
             <span class="tabular-nums text-lg font-extrabold">${fmt(tx.totalMeters)} m</span>
           </div>
 
+          ${(tx.batchNo || tx.shift || tx.qcStatus) ? `
+            <div class="flex flex-wrap gap-2">
+              ${tx.batchNo ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Batch: ${esc(tx.batchNo)}</span>` : ''}
+              ${tx.shift ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Shift: ${esc(tx.shift)}</span>` : ''}
+              ${tx.qcStatus ? `<span class="px-2.5 py-1 rounded-lg ${tx.qcStatus === 'Hold' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} text-xs font-bold">QC: ${esc(tx.qcStatus)}</span>` : ''}
+            </div>
+          ` : ''}
+
+          ${tx.photo ? `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="text-[10px] font-bold uppercase text-slate-500">📍 Location Photo (Tap to Zoom)</div>
+              <img onclick="openPhotoLightbox('${tx.photo}')" src="${tx.photo}" alt="Bundle Location" class="w-full max-h-48 object-cover rounded-xl border border-slate-200 cursor-pointer" />
+            </div>
+          ` : ''}
+
           ${tx.party ? `
             <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
               <div class="text-[10px] font-bold uppercase text-blue-700">Party / Customer</div>
@@ -1598,7 +1794,7 @@
 
           ${tx.note ? `
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Batch / Note</div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Note</div>
               <div class="text-sm font-medium text-slate-800 mt-0.5">${esc(tx.note)}</div>
             </div>
           ` : ''}
@@ -1656,12 +1852,114 @@
     }
 
     // =========================================================================
-    // 7. FORMS (CREATE & EDIT) WITH JOINT ROLL SUPPORT
+    // 7. FORMS (CREATE & EDIT) WITH SMART AUTO-FILL, CATEGORY, PHOTO & DEFAULT 1
     // =========================================================================
+
+    function selectStockInCategory(cat) {
+      stockInFormState.category = cat;
+      stockInFormState.manualFields.category = true;
+      document.querySelectorAll('.si-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'si-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white shadow-sm transition-all'
+          : 'si-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all';
+      });
+    }
+
+    function selectWastageCategory(cat) {
+      wastageFormState.category = cat;
+      document.querySelectorAll('.ws-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'ws-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-extrabold border border-rose-600 bg-rose-600 text-white shadow-sm transition-all'
+          : 'ws-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all';
+      });
+    }
+
+    function markManualField(field) {
+      stockInFormState.manualFields[field] = true;
+    }
+
+    /**
+     * Smart Auto-Fill: When user picks/types a Cable Size (or Brand),
+     * automatically fills remaining empty fields from the most recent Stock-In entry!
+     */
+    function smartAutoFillStockIn(trigger) {
+      const sizeEl = document.getElementById('si-size');
+      const brandEl = document.getElementById('si-brand');
+      const specEl = document.getElementById('si-spec');
+      const meterEl = document.getElementById('si-meter');
+      if (!sizeEl || !brandEl || !specEl || !meterEl) return;
+
+      const curSize = sizeEl.value.trim().toLowerCase();
+      const curBrand = brandEl.value.trim().toLowerCase();
+
+      const past = appState.transactions
+        .filter(t => t.type === 'stockin')
+        .sort((a, b) => b.timestamp - a.timestamp);
+
+      let match = null;
+      if (trigger === 'size' && curSize) {
+        if (curBrand) {
+          match = past.find(t => (t.size || '').toLowerCase() === curSize && (t.brand || '').toLowerCase() === curBrand);
+        }
+        if (!match) {
+          match = past.find(t => (t.size || '').toLowerCase() === curSize);
+        }
+      } else if (trigger === 'brand' && curBrand && curSize) {
+        match = past.find(t => (t.brand || '').toLowerCase() === curBrand && (t.size || '').toLowerCase() === curSize);
+      }
+
+      if (!match) return;
+
+      let filled = false;
+      if (!stockInFormState.manualFields.brand && !brandEl.value.trim() && match.brand) {
+        brandEl.value = match.brand;
+        highlightActiveChip('si-brand');
+        filled = true;
+      }
+      if (!stockInFormState.manualFields.spec && (!specEl.value.trim() || trigger === 'size' || trigger === 'brand') && match.spec) {
+        specEl.value = match.spec;
+        highlightActiveChip('si-spec');
+        filled = true;
+      }
+      if (!stockInFormState.manualFields.category && match.category) {
+        stockInFormState.category = match.category;
+        document.querySelectorAll('.si-cat-btn').forEach(btn => {
+          const active = btn.dataset.cat === match.category;
+          btn.className = active
+            ? 'si-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white shadow-sm transition-all'
+            : 'si-cat-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all';
+        });
+        filled = true;
+      }
+      if (!stockInFormState.manualFields.meter && match.meterDisplay) {
+        meterEl.value = match.meterDisplay;
+        highlightActiveChip('si-meter');
+        calcStockIn();
+        filled = true;
+      }
+
+      const banner = document.getElementById('si-autofill-banner');
+      if (filled && banner) {
+        banner.textContent = `⚡ Auto-filled from last ${match.size} (${match.brand}) entry — tap any field to edit`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function toggleAdvancedFields() {
+      const box = document.getElementById('si-advanced-box');
+      const arrow = document.getElementById('si-adv-arrow');
+      if (!box) return;
+      const hidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (arrow) arrow.textContent = hidden ? '▲' : '▼';
+    }
 
     // A. Add / Edit Production Stock Modal
     function openStockInModal(prefill = {}, editTx = null) {
       const isEdit = !!editTx;
+      const catVal = isEdit ? (editTx.category || 'PVC') : (prefill.category || 'PVC');
       const brandVal = isEdit ? editTx.brand : (prefill.brand || '');
       const specVal = isEdit ? editTx.spec : (prefill.spec || '');
       const sizeVal = isEdit ? editTx.size : (prefill.size || '');
@@ -1669,63 +1967,148 @@
       const bdlVal = isEdit ? editTx.bundles : '';
       const noteVal = isEdit ? (editTx.note || '') : '';
       const dateVal = isEdit ? editTx.date : todayISO();
+      const batchVal = isEdit ? (editTx.batchNo || '') : '';
+      const shiftVal = isEdit ? (editTx.shift || '') : '';
+      const qcVal = isEdit ? (editTx.qcStatus || 'Pass') : 'Pass';
+
+      stockInFormState = {
+        photoDataUrl: isEdit ? (editTx.photo || '') : '',
+        category: catVal,
+        manualFields: isEdit ? { brand: true, spec: true, size: true, category: true, meter: true } : {}
+      };
+
+      const hasAdv = !!(batchVal || shiftVal || (isEdit && editTx.qcStatus && editTx.qcStatus !== 'Pass'));
 
       openModal(`
         <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
           <div>
             <h3 class="text-base font-extrabold">${isEdit ? `Edit Stock-In (${esc(editTx.voucherId)})` : 'Add Production Stock'}</h3>
-            <p class="text-xs text-emerald-100">Supports straight rolls (500) &amp; joint rolls (237 + 250)</p>
+            <p class="text-xs text-emerald-100">Fast entry · Blank bundle = 1 · Auto-fills from history</p>
           </div>
           <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">✕</button>
         </div>
 
         <form onsubmit="submitStockIn(event, '${isEdit ? esc(editTx.voucherId) : ''}')" class="p-5 overflow-y-auto space-y-4">
+          <!-- Product Category Pill Bar -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Brand Name *</label>
-            <input id="si-brand" type="text" required oninput="highlightActiveChip('si-brand')" value="${esc(brandVal)}" placeholder="Type or tap brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
-            ${renderChipBar('si-brand', appState.shortcuts.brands)}
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Product Category / Type</label>
+            <div class="flex items-center gap-1.5">
+              ${PRODUCT_CATEGORIES.map(c => `
+                <button type="button" data-cat="${esc(c)}" onclick="selectStockInCategory('${esc(c)}')"
+                  class="si-cat-btn flex-1 py-2 px-2 rounded-xl text-xs ${catVal === c ? 'font-extrabold border border-emerald-600 bg-emerald-600 text-white shadow-sm' : 'font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'} transition-all">
+                  ${esc(c)}
+                </button>
+              `).join('')}
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Copper Spec (Wire Construction) *</label>
-            <input id="si-spec" type="text" required oninput="highlightActiveChip('si-spec')" value="${esc(specVal)}" placeholder="e.g. 265/112, 280/140" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
-            ${renderChipBar('si-spec', appState.shortcuts.specs)}
-          </div>
+          <!-- Smart Auto-Fill Notice -->
+          <div id="si-autofill-banner" class="hidden px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-[11px] font-bold text-blue-800"></div>
 
+          <!-- Cable Size (Top for instant auto-fill or pick Brand first) -->
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Cable Size *</label>
-            <input id="si-size" type="text" required oninput="highlightActiveChip('si-size')" value="${esc(sizeVal)}" placeholder="e.g. 8 mm, 10 mm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
-            ${renderChipBar('si-size', appState.shortcuts.sizes)}
+            <input id="si-size" list="dl-si-size" type="text" required oninput="highlightActiveChip('si-size'); smartAutoFillStockIn('size');" value="${esc(sizeVal)}" placeholder="Type or tap size (e.g. 2.5 mm, 8 mm)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderSmartChipBar('si-size', appState.shortcuts.sizes, { maxVisible: 5, prioritize: PRIMARY_SIZES, onAfterClick: "smartAutoFillStockIn('size')" })}
           </div>
 
+          <!-- Brand Name -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Brand Name *</label>
+            <input id="si-brand" list="dl-si-brand" type="text" required oninput="markManualField('brand'); highlightActiveChip('si-brand'); smartAutoFillStockIn('brand');" value="${esc(brandVal)}" placeholder="Type or tap brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderSmartChipBar('si-brand', appState.shortcuts.brands, { maxVisible: 3, onAfterClick: "markManualField('brand'); smartAutoFillStockIn('brand');" })}
+          </div>
+
+          <!-- Copper Spec -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Copper Spec (Wire Construction) *</label>
+            <input id="si-spec" list="dl-si-spec" type="text" required oninput="markManualField('spec'); highlightActiveChip('si-spec');" value="${esc(specVal)}" placeholder="e.g. 265/112, 280/140" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-emerald-600" />
+            ${renderSmartChipBar('si-spec', appState.shortcuts.specs, { maxVisible: 3, onAfterClick: "markManualField('spec')" })}
+          </div>
+
+          <!-- Meter Length & Bundles (Default = 1) -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div class="sm:col-span-7">
               <div class="flex items-center justify-between mb-1">
                 <label class="text-xs font-bold text-slate-700">Meter Length / Bdl *</label>
                 <button type="button" onclick="insertJointPlus('si-meter')" class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-extrabold transition-colors">+ Add Joint</button>
               </div>
-              <input id="si-meter" type="text" inputmode="text" required oninput="highlightActiveChip('si-meter'); calcStockIn();" value="${esc(meterVal)}" placeholder="e.g. 500 or 237 + 250" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
+              <input id="si-meter" list="dl-si-meter" type="text" inputmode="text" required oninput="markManualField('meter'); highlightActiveChip('si-meter'); calcStockIn();" value="${esc(meterVal)}" placeholder="e.g. 500 or 237 + 250" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
             </div>
             <div class="sm:col-span-5">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Bundles Count *</label>
-              <input id="si-bundles" type="number" min="1" required oninput="calcStockIn()" value="${esc(bdlVal)}" placeholder="e.g. 10" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">Bundles Count</label>
+                <span class="text-[10px] font-bold text-emerald-700">Default: 1</span>
+              </div>
+              <input id="si-bundles" type="number" min="1" oninput="calcStockIn()" value="${esc(bdlVal)}" placeholder="1 (Default)" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:bg-white focus:border-emerald-600" />
             </div>
           </div>
-          <div class="-mt-2">${renderChipBar('si-meter', appState.shortcuts.meters, ' m', 'calcStockIn()')}</div>
+          <div class="-mt-2">${renderSmartChipBar('si-meter', appState.shortcuts.meters, { maxVisible: 4, suffix: ' m', onAfterClick: "markManualField('meter'); calcStockIn();" })}</div>
 
           <div id="si-preview-box" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs font-bold text-emerald-900">
             <span>Live Calculation:</span>
-            <span id="si-preview" class="tabular-nums text-sm font-extrabold">0 Bdl × 500 m = 0 m</span>
+            <span id="si-preview" class="tabular-nums text-sm font-extrabold">1 Bdl × 500 m = 500 m</span>
           </div>
 
+          <!-- Note, Date & Location Photo -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Batch / Note</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Note</label>
               <input id="si-note" type="text" value="${esc(noteVal)}" placeholder="Optional note..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-emerald-600" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
               <input id="si-date" type="date" required value="${esc(dateVal)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <!-- Location Photo Upload -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">📍 Godown Location Photo <span class="text-slate-400 font-medium">(Optional)</span></div>
+                <div class="text-[10px] text-slate-500">Click photo of where roll is kept so you can find it easily</div>
+              </div>
+              <label class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer shadow-sm active:scale-95 transition-all">
+                📷 Add Photo
+                <input id="si-photo-input" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="si-photo-preview-box" class="hidden items-center justify-between gap-3 pt-2 border-t border-slate-200">
+              <div class="flex items-center gap-2.5">
+                <img id="si-photo-preview-img" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-slate-300" />
+                <span class="text-xs font-semibold text-emerald-700">Photo ready to save</span>
+              </div>
+              <button type="button" onclick="removeStockInPhoto()" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Remove</button>
+            </div>
+          </div>
+
+          <!-- Optional Collapsible Manufacturer Details (Batch, Shift, QC) -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleAdvancedFields()" class="w-full px-3.5 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-600 transition-colors">
+              <span>+ Optional: Batch No., Shift &amp; QC Status</span>
+              <span id="si-adv-arrow" class="text-[10px]">${hasAdv ? '▲' : '▼'}</span>
+            </button>
+            <div id="si-advanced-box" class="${hasAdv ? '' : 'hidden'} p-3.5 bg-white border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Batch / Lot No.</label>
+                <input id="si-batch" type="text" value="${esc(batchVal)}" placeholder="e.g. MT-12" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Shift</label>
+                <select id="si-shift" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold">
+                  <option value="" ${shiftVal === '' ? 'selected' : ''}>Not Set</option>
+                  <option value="Day" ${shiftVal === 'Day' ? 'selected' : ''}>Day Shift</option>
+                  <option value="Night" ${shiftVal === 'Night' ? 'selected' : ''}>Night Shift</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">QC Status</label>
+                <select id="si-qc" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold">
+                  <option value="Pass" ${qcVal === 'Pass' ? 'selected' : ''}>QC Pass</option>
+                  <option value="Hold" ${qcVal === 'Hold' ? 'selected' : ''}>On Hold</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -1739,18 +2122,20 @@
       highlightActiveChip('si-spec');
       highlightActiveChip('si-size');
       highlightActiveChip('si-meter');
+      updatePhotoPreviewUI();
       calcStockIn();
     }
 
     function calcStockIn() {
       const rawMeter = document.getElementById('si-meter')?.value || '';
       const parsed = parseMeterExpression(rawMeter);
-      const b = Number(document.getElementById('si-bundles')?.value || 0);
+      const rawB = (document.getElementById('si-bundles')?.value || '').trim();
+      const b = rawB === '' ? 1 : Number(rawB);
       const el = document.getElementById('si-preview');
       const box = document.getElementById('si-preview-box');
       if (!el || !box) return;
 
-      if (!parsed.valid) {
+      if (!parsed.valid || b <= 0) {
         box.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs font-bold text-rose-800';
         el.textContent = 'Enter valid meters (e.g. 500 or 237 + 250)';
       } else {
@@ -1762,13 +2147,19 @@
 
     function submitStockIn(e, editVoucherId = '') {
       e.preventDefault();
+      const category = stockInFormState.category || 'PVC';
       const brand = document.getElementById('si-brand').value.trim();
       const spec = document.getElementById('si-spec').value.trim();
       const size = document.getElementById('si-size').value.trim();
       const parsed = parseMeterExpression(document.getElementById('si-meter').value);
-      const bundles = Number(document.getElementById('si-bundles').value);
+      const rawB = document.getElementById('si-bundles').value.trim();
+      const bundles = rawB === '' ? 1 : Number(rawB);
       const note = document.getElementById('si-note').value.trim();
       const date = document.getElementById('si-date').value;
+      const batchNo = (document.getElementById('si-batch')?.value || '').trim();
+      const shift = document.getElementById('si-shift')?.value || '';
+      const qcStatus = document.getElementById('si-qc')?.value || 'Pass';
+      const photo = stockInFormState.photoDataUrl || '';
 
       if (!parsed.valid || bundles <= 0) {
         showToast('Please enter a valid meter length (e.g. 500 or 237 + 250)', 'error');
@@ -1780,26 +2171,26 @@
         if (idx !== -1) {
           appState.transactions[idx] = {
             ...appState.transactions[idx],
-            brand, spec, size,
+            category, brand, spec, size,
             meterDisplay: parsed.display,
             meterLength: parsed.meters,
             isJoint: parsed.isJoint,
             bundles,
             totalMeters: Math.round(parsed.meters * bundles * 100) / 100,
-            note, date
+            note, date, batchNo, shift, qcStatus, photo
           };
         }
         showToast(`Voucher ${editVoucherId} updated`);
       } else {
         const voucherId = nextVoucherId('stockin');
         appState.transactions.push({
-          voucherId, type: 'stockin', brand, spec, size,
+          voucherId, type: 'stockin', category, brand, spec, size,
           meterDisplay: parsed.display,
           meterLength: parsed.meters,
           isJoint: parsed.isJoint,
           bundles,
           totalMeters: Math.round(parsed.meters * bundles * 100) / 100,
-          note, date,
+          note, date, batchNo, shift, qcStatus, photo,
           timestamp: Date.now(),
           recordedBy: appSettings.memberName || 'Admin - Office'
         });
@@ -1828,11 +2219,12 @@
       const targetBrand = isEdit ? editTx.brand : prefill.brand;
       const targetSpec = isEdit ? editTx.spec : prefill.spec;
       const targetSize = isEdit ? editTx.size : prefill.size;
+      const targetCat = isEdit ? (editTx.category || 'PVC') : (prefill.category || '');
 
       const opts = skuList.map(it => {
-        const val = `${it.brand}|||${it.spec}|||${it.size}`;
-        const sel = (targetBrand === it.brand && targetSpec === it.spec && targetSize === it.size) ? 'selected' : '';
-        return `<option value="${esc(val)}" ${sel}>${esc(it.brand)} — ${esc(it.size)} (${esc(it.spec)}) · Avail: ${it.bundles} Bdl</option>`;
+        const val = `${it.brand}|||${it.spec}|||${it.size}|||${it.category}`;
+        const sel = (targetBrand === it.brand && targetSpec === it.spec && targetSize === it.size && (!targetCat || targetCat === it.category)) ? 'selected' : '';
+        return `<option value="${esc(val)}" ${sel}>[${esc(it.category)}] ${esc(it.brand)} — ${esc(it.size)} (${esc(it.spec)}) · Avail: ${it.bundles} Bdl</option>`;
       }).join('');
 
       openModal(`
@@ -1871,8 +2263,8 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Party / Customer Name *</label>
-            <input id="sl-party" type="text" required oninput="highlightActiveChip('sl-party')" value="${isEdit ? esc(editTx.party || '') : ''}" placeholder="Type or tap party name..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-blue-600" />
-            ${renderChipBar('sl-party', appState.shortcuts.parties)}
+            <input id="sl-party" list="dl-sl-party" type="text" required oninput="highlightActiveChip('sl-party')" value="${isEdit ? esc(editTx.party || '') : ''}" placeholder="Type or tap party name..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:bg-white focus:border-blue-600" />
+            ${renderSmartChipBar('sl-party', appState.shortcuts.parties, { maxVisible: 3 })}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1932,7 +2324,7 @@
 
     function submitSale(e, editVoucherId = '') {
       e.preventDefault();
-      const [brand, spec, size] = document.getElementById('sl-sku').value.split('|||');
+      const [brand, spec, size, category] = document.getElementById('sl-sku').value.split('|||');
       const sel = document.getElementById('sl-meter');
       const opt = sel.options[sel.selectedIndex];
       const meterDisplay = opt.value;
@@ -1954,6 +2346,7 @@
         if (idx !== -1) {
           appState.transactions[idx] = {
             ...appState.transactions[idx],
+            category: category || 'PVC',
             brand, spec, size, meterDisplay, meterLength, isJoint, bundles,
             totalMeters: Math.round(meterLength * bundles * 100) / 100,
             party, note, date
@@ -1963,7 +2356,7 @@
       } else {
         const voucherId = nextVoucherId('sale');
         appState.transactions.push({
-          voucherId, type: 'sale', brand, spec, size, meterDisplay, meterLength, isJoint, bundles,
+          voucherId, type: 'sale', category: category || 'PVC', brand, spec, size, meterDisplay, meterLength, isJoint, bundles,
           totalMeters: Math.round(meterLength * bundles * 100) / 100,
           party, note, date,
           timestamp: Date.now(),
@@ -1981,6 +2374,9 @@
     // C. Log / Edit Wastage Modal
     function openWastageModal(prefill = {}, editTx = null) {
       const isEdit = !!editTx;
+      const catVal = isEdit ? (editTx.category || 'PVC') : (prefill.category || 'PVC');
+      wastageFormState = { category: catVal };
+
       openModal(`
         <div class="px-5 py-4 bg-rose-700 text-white flex items-center justify-between">
           <div>
@@ -1992,24 +2388,36 @@
 
         <form onsubmit="submitWastage(event, '${isEdit ? esc(editTx.voucherId) : ''}')" class="p-5 overflow-y-auto space-y-4">
           <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Product Category</label>
+            <div class="flex items-center gap-1.5">
+              ${PRODUCT_CATEGORIES.map(c => `
+                <button type="button" data-cat="${esc(c)}" onclick="selectWastageCategory('${esc(c)}')"
+                  class="ws-cat-btn flex-1 py-2 px-2 rounded-xl text-xs ${catVal === c ? 'font-extrabold border border-rose-600 bg-rose-600 text-white shadow-sm' : 'font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'} transition-all">
+                  ${esc(c)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Brand Name *</label>
-            <input id="ws-brand" type="text" required oninput="highlightActiveChip('ws-brand')" value="${esc(isEdit ? editTx.brand : (prefill.brand || ''))}" placeholder="Brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
-            ${renderChipBar('ws-brand', appState.shortcuts.brands)}
+            <input id="ws-brand" list="dl-ws-brand" type="text" required oninput="highlightActiveChip('ws-brand')" value="${esc(isEdit ? editTx.brand : (prefill.brand || ''))}" placeholder="Brand..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderSmartChipBar('ws-brand', appState.shortcuts.brands, { maxVisible: 3 })}
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Copper Spec *</label>
-            <input id="ws-spec" type="text" required oninput="highlightActiveChip('ws-spec')" value="${esc(isEdit ? editTx.spec : (prefill.spec || ''))}" placeholder="e.g. 265/112" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
-            ${renderChipBar('ws-spec', appState.shortcuts.specs)}
+            <input id="ws-spec" list="dl-ws-spec" type="text" required oninput="highlightActiveChip('ws-spec')" value="${esc(isEdit ? editTx.spec : (prefill.spec || ''))}" placeholder="e.g. 265/112" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderSmartChipBar('ws-spec', appState.shortcuts.specs, { maxVisible: 3 })}
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Cable Size *</label>
-            <input id="ws-size" type="text" required oninput="highlightActiveChip('ws-size')" value="${esc(isEdit ? editTx.size : (prefill.size || ''))}" placeholder="e.g. 8 mm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
-            ${renderChipBar('ws-size', appState.shortcuts.sizes)}
+            <input id="ws-size" list="dl-ws-size" type="text" required oninput="highlightActiveChip('ws-size')" value="${esc(isEdit ? editTx.size : (prefill.size || ''))}" placeholder="e.g. 8 mm" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold" />
+            ${renderSmartChipBar('ws-size', appState.shortcuts.sizes, { maxVisible: 5, prioritize: PRIMARY_SIZES })}
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Pieces *</label>
-              <input id="ws-pieces" type="number" min="1" required value="${isEdit ? esc(editTx.pieces) : ''}" placeholder="e.g. 2" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pieces (Default: 1)</label>
+              <input id="ws-pieces" type="number" min="1" value="${isEdit ? esc(editTx.pieces) : ''}" placeholder="1 (Default)" class="tabular-nums w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Waste Meters *</label>
@@ -2039,10 +2447,12 @@
 
     function submitWastage(e, editVoucherId = '') {
       e.preventDefault();
+      const category = wastageFormState.category || 'PVC';
       const brand = document.getElementById('ws-brand').value.trim();
       const spec = document.getElementById('ws-spec').value.trim();
       const size = document.getElementById('ws-size').value.trim();
-      const pieces = Number(document.getElementById('ws-pieces').value);
+      const rawP = document.getElementById('ws-pieces').value.trim();
+      const pieces = rawP === '' ? 1 : Number(rawP);
       const totalMeters = Number(document.getElementById('ws-meters').value);
       const note = document.getElementById('ws-note').value.trim();
       const date = document.getElementById('ws-date').value;
@@ -2050,13 +2460,13 @@
       if (editVoucherId) {
         const idx = appState.transactions.findIndex(t => t.voucherId === editVoucherId);
         if (idx !== -1) {
-          appState.transactions[idx] = { ...appState.transactions[idx], brand, spec, size, pieces, totalMeters, note, date };
+          appState.transactions[idx] = { ...appState.transactions[idx], category, brand, spec, size, pieces, totalMeters, note, date };
         }
         showToast(`Wastage voucher ${editVoucherId} updated`);
       } else {
         const voucherId = nextVoucherId('wastage');
         appState.transactions.push({
-          voucherId, type: 'wastage', brand, spec, size, pieces, totalMeters, note, date,
+          voucherId, type: 'wastage', category, brand, spec, size, pieces, totalMeters, note, date,
           timestamp: Date.now(),
           recordedBy: appSettings.memberName || 'Admin - Office'
         });
@@ -2163,15 +2573,15 @@
     function exportInventoryCSV() {
       const { detailedList } = computeInventory();
       downloadCSV(`CableStock_Inventory_${todayISO()}.csv`,
-        ['Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Produced (Bdl)', 'Sold (Bdl)', 'Available (Bdl)', 'Available Meters'],
-        detailedList.map(i => [i.spec, i.brand, i.size, i.meterDisplay, i.isJoint ? 'YES' : 'NO', i.meterLength, i.produced, i.sold, i.bundles, i.totalMeters])
+        ['Category', 'Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Produced (Bdl)', 'Sold (Bdl)', 'Available (Bdl)', 'Available Meters'],
+        detailedList.map(i => [i.category || 'PVC', i.spec, i.brand, i.size, i.meterDisplay, i.isJoint ? 'YES' : 'NO', i.meterLength, i.produced, i.sold, i.bundles, i.totalMeters])
       );
     }
 
     function exportHistoryCSV() {
       downloadCSV(`CableStock_History_${todayISO()}.csv`,
-        ['Voucher ID', 'Date', 'Timestamp', 'Type', 'Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Bundles', 'Pieces', 'Total Meters', 'Party', 'Note', 'Operator'],
-        appState.transactions.map(t => [t.voucherId, t.date, formatTimestamp(t.timestamp), t.type, t.spec, t.brand, t.size, t.meterDisplay || t.meterLength || '', t.isJoint ? 'YES' : 'NO', t.meterLength || '', t.bundles || '', t.pieces || '', t.totalMeters, t.party || '', t.note || '', t.recordedBy || ''])
+        ['Voucher ID', 'Date', 'Timestamp', 'Type', 'Category', 'Copper Spec', 'Brand', 'Cable Size', 'Roll Length', 'Joint Roll', 'Meters/Bdl', 'Bundles', 'Pieces', 'Total Meters', 'Batch No', 'Shift', 'QC Status', 'Party', 'Note', 'Operator'],
+        appState.transactions.map(t => [t.voucherId, t.date, formatTimestamp(t.timestamp), t.type, t.category || 'PVC', t.spec, t.brand, t.size, t.meterDisplay || t.meterLength || '', t.isJoint ? 'YES' : 'NO', t.meterLength || '', t.bundles || '', t.pieces || '', t.totalMeters, t.batchNo || '', t.shift || '', t.qcStatus || '', t.party || '', t.note || '', t.recordedBy || ''])
       );
     }
 
