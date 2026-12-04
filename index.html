@@ -462,6 +462,15 @@
                 </div>
               </div>
 
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold text-slate-500 uppercase">Saved Photos &amp; Storage</div>
+                  <div id="sync-storage-info" class="tabular-nums text-xs font-extrabold text-slate-800 mt-0.5">0 photos · 0 KB used</div>
+                  <div class="text-[10px] text-emerald-700 font-semibold mt-0.5">Auto-deletes photo when roll stock hits 0</div>
+                </div>
+                <button onclick="manualCleanupSoldOutPhotos()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-bold shadow-sm transition-all">Clean Old Photos</button>
+              </div>
+
               <div class="pt-3 border-t border-slate-100 space-y-2">
                 <label class="block text-xs font-bold text-slate-700">Operator / Device Name (Stamped on every Voucher)</label>
                 <div class="flex gap-2">
@@ -832,8 +841,9 @@
         skuMap[sKey].totalMeters += sign * mQty;
 
         if (!skuMap[sKey].lengths[mDisplay]) {
-          skuMap[sKey].lengths[mDisplay] = { meterDisplay: mDisplay, meterLength: mLen, isJoint, bundles: 0, totalMeters: 0 };
+          skuMap[sKey].lengths[mDisplay] = { meterDisplay: mDisplay, meterLength: mLen, isJoint, bundles: 0, totalMeters: 0, photo: '' };
         }
+        if (tx.photo) skuMap[sKey].lengths[mDisplay].photo = tx.photo;
         skuMap[sKey].lengths[mDisplay].bundles += sign * bQty;
         skuMap[sKey].lengths[mDisplay].totalMeters += sign * mQty;
       });
@@ -841,6 +851,11 @@
       const detailedList = Object.values(detailedMap)
         .filter(x => x.bundles > 0)
         .sort((a, b) => a.category.localeCompare(b.category) || a.spec.localeCompare(b.spec) || a.brand.localeCompare(b.brand) || a.size.localeCompare(b.size) || b.meterLength - a.meterLength);
+
+      Object.values(skuMap).forEach(sku => {
+        const activePhotoRoll = Object.values(sku.lengths).find(l => l.bundles > 0 && l.photo);
+        sku.latestPhoto = activePhotoRoll ? activePhotoRoll.photo : '';
+      });
 
       const skuList = Object.values(skuMap)
         .filter(x => x.bundles > 0)
@@ -861,6 +876,48 @@
         partyMap,
         totals: { availBdl, availM, totalInBdl, totalInM, totalSoldBdl, totalSoldM, totalWastePcs, totalWasteM, lowCount: lowStockList.length }
       };
+    }
+
+    /**
+     * Auto-deletes saved godown location photos for any roll whose remaining stock reaches 0 bundles.
+     * Frees up browser localStorage automatically after a sale.
+     */
+    function cleanupSoldOutPhotos() {
+      const rollBalance = {};
+      appState.transactions.forEach(tx => {
+        if (tx.type !== 'stockin' && tx.type !== 'sale') return;
+        const cat = tx.category || 'PVC';
+        const mDisplay = String(tx.meterDisplay || tx.meterLength || '');
+        const key = `${tx.brand}|||${tx.spec}|||${tx.size}|||${cat}|||${mDisplay}`;
+        const sign = tx.type === 'stockin' ? 1 : -1;
+        rollBalance[key] = (rollBalance[key] || 0) + sign * Number(tx.bundles || 0);
+      });
+
+      let cleared = 0;
+      appState.transactions.forEach(tx => {
+        if (tx.type === 'stockin' && tx.photo) {
+          const cat = tx.category || 'PVC';
+          const mDisplay = String(tx.meterDisplay || tx.meterLength || '');
+          const key = `${tx.brand}|||${tx.spec}|||${tx.size}|||${cat}|||${mDisplay}`;
+          if ((rollBalance[key] || 0) <= 0) {
+            tx.photo = '';
+            tx.photoAutoCleared = true;
+            cleared += 1;
+          }
+        }
+      });
+      return cleared;
+    }
+
+    function manualCleanupSoldOutPhotos() {
+      const cleared = cleanupSoldOutPhotos();
+      if (cleared > 0) {
+        saveAll();
+        renderAll();
+        showToast(`${cleared} sold-out roll photo${cleared === 1 ? '' : 's'} deleted & storage freed!`, 'info');
+      } else {
+        showToast('No sold-out photos to clean — storage is already tidy.', 'info');
+      }
     }
 
     // =========================================================================
@@ -1285,6 +1342,12 @@
       document.getElementById('sync-total-skus').textContent = fmt(skuList.length);
       document.getElementById('setting-member-name').value = appSettings.memberName || '';
 
+      const photoCount = appState.transactions.filter(t => !!t.photo).length;
+      const rawDataStr = localStorage.getItem(DATA_KEY) || '';
+      const kbUsed = Math.round((rawDataStr.length * 2) / 1024);
+      const storageEl = document.getElementById('sync-storage-info');
+      if (storageEl) storageEl.textContent = `${photoCount} photo${photoCount === 1 ? '' : 's'} · ${fmt(kbUsed)} KB / 5,000 KB`;
+
       const s = appState.shortcuts;
       const renderChipGroup = (label, arr) => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -1650,9 +1713,12 @@
             ${lengths.length === 0 ? `<p class="text-xs text-slate-400">No active bundles.</p>` : `
               <div class="space-y-2">
                 ${lengths.map(l => `
-                  <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between shadow-sm">
-                    <div>${renderLengthBadge(l.meterDisplay, l.meterLength, l.isJoint)}</div>
-                    <div class="tabular-nums text-right">
+                  <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 shadow-sm">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      ${renderLengthBadge(l.meterDisplay, l.meterLength, l.isJoint)}
+                      ${l.photo ? `<button type="button" onclick="openPhotoLightbox('${l.photo}')" class="px-2 py-0.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-bold">📷 Photo</button>` : ''}
+                    </div>
+                    <div class="tabular-nums text-right shrink-0">
                       <span class="text-sm font-extrabold text-emerald-700">${fmt(l.bundles)} Bdl</span>
                       <span class="text-xs text-slate-500 ml-1.5">(${fmt(l.totalMeters)} m)</span>
                     </div>
@@ -1783,7 +1849,11 @@
               <div class="text-[10px] font-bold uppercase text-slate-500">📍 Location Photo (Tap to Zoom)</div>
               <img onclick="openPhotoLightbox('${tx.photo}')" src="${tx.photo}" alt="Bundle Location" class="w-full max-h-48 object-cover rounded-xl border border-slate-200 cursor-pointer" />
             </div>
-          ` : ''}
+          ` : (tx.photoAutoCleared ? `
+            <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-500">
+              📷 Location photo auto-deleted after roll was sold out.
+            </div>
+          ` : '')}
 
           ${tx.party ? `
             <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
@@ -2341,6 +2411,7 @@
         return;
       }
 
+      let toastMsg = '';
       if (editVoucherId) {
         const idx = appState.transactions.findIndex(t => t.voucherId === editVoucherId);
         if (idx !== -1) {
@@ -2352,7 +2423,7 @@
             party, note, date
           };
         }
-        showToast(`Sale voucher ${editVoucherId} updated`);
+        toastMsg = `Sale voucher ${editVoucherId} updated`;
       } else {
         const voucherId = nextVoucherId('sale');
         appState.transactions.push({
@@ -2362,8 +2433,14 @@
           timestamp: Date.now(),
           recordedBy: appSettings.memberName || 'Admin - Office'
         });
-        showToast(`Voucher ${voucherId} dispatched to ${party}`);
+        toastMsg = `Voucher ${voucherId} dispatched to ${party}`;
       }
+
+      const clearedPhotos = cleanupSoldOutPhotos();
+      if (clearedPhotos > 0) {
+        toastMsg += ` · 📷 ${clearedPhotos} sold-out photo auto-deleted`;
+      }
+      showToast(toastMsg);
 
       autoLearnShortcuts({ party });
       saveAll();
